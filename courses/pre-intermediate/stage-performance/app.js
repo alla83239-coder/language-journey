@@ -236,7 +236,7 @@ const view=document.getElementById('view');
 const moduleNav=document.getElementById('moduleNav');
 function loadState(){try{return JSON.parse(localStorage.getItem(STORE))||{done:[],xp:0,answers:{},drafts:{},reflections:{},globals:[],visited:[]}}catch(e){return{done:[],xp:0,answers:{},drafts:{},reflections:{},globals:[],visited:[]}}}
 function save(){localStorage.setItem(STORE,JSON.stringify(state));updateStats()}
-function updateStats(){document.getElementById('xpTotal').textContent=state.xp;document.getElementById('mobileProgress').textContent=state.done.length+' / 40'}
+function updateStats(){const lessonsDone=state.done.filter(x=>!String(x).startsWith('quiz_')).length;document.getElementById('xpTotal').textContent=state.xp;document.getElementById('mobileProgress').textContent=lessonsDone+' / 40'}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200)}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function key(m,l){return m+'_'+l}
@@ -251,7 +251,7 @@ function setActiveNav(action,id){
 }
 function renderHome(){
  activeView='home';activeModule=null;activeGlobal=null;setActiveNav('home');
- const completed=state.done.length, progress=Math.round(completed/40*100);
+ const completed=state.done.filter(x=>!String(x).startsWith('quiz_')).length, progress=Math.round(completed/40*100);
  view.innerHTML='<section class="hero"><div class="hero-copy"><div class="eyebrow">YOUR ENGLISH. YOUR STAGE.</div><h1>Find your voice.<br><em>Own the stage.</em></h1><p class="hero-tag">English for Stage Performance · Pre-Intermediate</p><p>Профессиональный английский для будущих артистов и специалистов сценической деятельности. Ты будешь учиться через реальные задачи театральной команды: читать, слушать, обсуждать, репетировать, писать и создавать собственные проекты.</p><div class="button-row"><button class="btn" data-action="continue">ПРОДОЛЖИТЬ ОБУЧЕНИЕ →</button><button class="btn secondary" data-action="globals">GLOBAL SKILLS</button></div></div><div class="hero-art"><div class="spotlight"></div><div class="stage-arch"></div></div></section>'+
  '<div class="stats-grid"><div class="stat-card"><div class="stat-value">'+completed+'<span style="font-size:10px;color:var(--muted2)"> / 40</span></div><div class="stat-label">Занятия завершены</div></div><div class="stat-card"><div class="stat-value">'+state.xp+'</div><div class="stat-label">Опыт · XP</div></div><div class="stat-card"><div class="stat-value">'+progress+'%</div><div class="stat-label">Общий прогресс</div></div><div class="stat-card"><div class="stat-value">'+state.globals.length+' / 5</div><div class="stat-label">Global Skills</div></div></div>'+
  '<div class="section-heading"><h2>Твой путь по сцене</h2><p>10 MODULES · 40 LESSONS</p></div><div class="module-grid">'+MODULES.map(m=>'<article class="module-card" data-action="open-module" data-id="'+m.id+'"><div class="module-number">'+m.n+'</div><div style="flex:1;min-width:0"><h3>'+esc(m.title)+'</h3><p>'+esc(m.question)+'</p><div class="meta"><span class="tag">'+m.lessons.length+' LESSONS</span><span class="tag">'+moduleDone(m)+'/4 DONE</span></div><div class="module-progress"><i style="width:'+(moduleDone(m)/4*100)+'%"></i></div></div></article>').join('')+'</div>'+
