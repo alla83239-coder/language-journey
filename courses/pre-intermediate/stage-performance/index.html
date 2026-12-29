@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171316">
+  <meta name="description" content="Stage English — профессионально ориентированный курс английского языка для студентов специальности «Сценическая деятельность».">
+  <title>Stage English · English for Stage Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="curtain curtain-left"></div><div class="curtain curtain-right"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Stage English — главная">
+      <span class="brand-mark">SE</span><span class="brand-copy">STAGE ENGLISH<small>ENGLISH FOR STAGE PERFORMANCE</small></span>
+    </a>
+    <div class="top-meta"><span class="level-pill">PRE-INTERMEDIATE · A2–B1</span><span class="xp-pill"><b id="xpTotal">0</b> XP</span></div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">YOUR LEARNING ROUTE</div>
+      <button class="nav-item active" data-action="home"><span class="nav-icon">⌂</span>Главная</button>
+      <div class="side-label side-spaced">STAGE MODULES</div>
+      <nav id="moduleNav" aria-label="Учебные модули"></nav>
+      <div class="side-label side-spaced">BEYOND THE STAGE</div>
+      <button class="nav-item" data-action="globals"><span class="nav-icon">✦</span>Global Skills</button>
+      <button class="nav-item" data-action="portfolio"><span class="nav-icon">▤</span>Моё портфолио</button>
+      <div class="sidebar-foot">LEARN · REHEARSE · PERFORM<br><span>Твой английский выходит на сцену.</span></div>
+    </aside>
+    <main class="main-content">
+      <div class="mobile-title"><span>STAGE ENGLISH</span><span id="mobileProgress">0 / 40</span></div>
+      <div id="view" aria-live="polite"></div>
+    </main>
+  </div>
+  <footer class="footer">STAGE ENGLISH · INSIGHT PRE-INTERMEDIATE FRAMEWORK · АВТОРСКИЙ ПРОФЕССИОНАЛЬНЫЙ КОНТЕНТ</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
