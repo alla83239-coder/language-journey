@@ -17,7 +17,7 @@
     <a class="brand" href="./" aria-label="Stage English — главная">
       <span class="brand-mark">SE</span><span class="brand-copy">STAGE ENGLISH<small>ENGLISH FOR STAGE PERFORMANCE</small></span>
     </a>
-    <div class="top-meta"><span class="level-pill">PRE-INTERMEDIATE · A2–B1</span><span class="xp-pill"><b id="xpTotal">0</b> XP</span></div>
+    <div class="top-meta"><span class="level-pill">PRE-INTERMEDIATE · A2–B1</span><button class="tool-button" data-action="dictionary" title="Профессиональный словарь">▤ <span>СЛОВАРЬ</span></button><button class="tool-button" data-action="teacher" title="Методические материалы">♧ <span>ПРЕПОДАВАТЕЛЮ</span></button><span class="xp-pill"><b id="xpTotal">0</b> XP</span></div>
   </header>
   <div class="app-shell">
     <aside class="sidebar">
@@ -37,6 +37,8 @@
   </div>
   <footer class="footer">STAGE ENGLISH · INSIGHT PRE-INTERMEDIATE FRAMEWORK · АВТОРСКИЙ ПРОФЕССИОНАЛЬНЫЙ КОНТЕНТ</footer>
   <div id="toast" class="toast" role="status"></div>
+  <div id="teacherModal" class="modal-shell" aria-hidden="true"><section class="modal-card"><button class="modal-close" data-action="close-modals">×</button><div id="teacherContent"></div></section></div>
+  <div id="dictionaryModal" class="modal-shell" aria-hidden="true"><section class="modal-card dictionary-card"><button class="modal-close" data-action="close-modals">×</button><div id="dictionaryContent"></div></section></div>
   <script src="app.js"></script>
 </body>
 </html>
