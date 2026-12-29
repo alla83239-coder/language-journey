@@ -44,3 +44,5 @@ body{background:radial-gradient(ellipse at 70% -20%,#eadce6 0,transparent 42%),l
 @keyframes glow{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
 @media(max-width:760px){.top-meta{gap:5px}.tool-button{padding:7px 8px}.tool-button span{display:none}.decision-options{grid-template-columns:1fr}.reverse-strip{display:block}.reverse-strip b{display:block;margin-bottom:5px}.modal-shell{padding:10px}.modal-card{max-height:94vh}}
 @media print{.modal-shell{position:static;background:#fff;display:block;padding:0}.modal-card{box-shadow:none;border:0;max-height:none}.modal-close{display:none}}
+
+.listening-panel{padding:16px;border:1px solid #e6d9d2;border-radius:13px;background:linear-gradient(135deg,#fffaf0,#f8f0f3);margin:14px 0}.listening-panel>p{font-size:9px;color:#6b5d68;line-height:1.7}.listening-question{margin-top:13px;padding-top:12px;border-top:1px solid #eadfe0}.listening-question>b{font-size:10px;line-height:1.6;color:#423744;display:block;margin-bottom:8px}
