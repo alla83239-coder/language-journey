@@ -40,9 +40,10 @@ The Teacher's Guide lists five freestanding Global Skills themes. Each is adapte
 Each lesson follows one consistent learner journey:
 
 - Mission Brief: professional context, task and success criteria.
-- Explore: original text, critical-thinking prompt and reading/listening strategy.
+- Explore: original text, critical-thinking prompt, reading strategy and a listening comprehension check.
 - Language Lab: grammar in context, professional word bank, controlled check.
 - Rehearsal Room: role-based speaking, functional phrases and interaction.
+- Decision Lab: branching response to a professional incident and drag-and-drop reconstruction of an action sequence.
 - Project Studio: written/spoken deliverable, self-assessment and portfolio.
 
 The full course uses a spiral approach: grammar is presented in meaningful context, practised with support, then used in a professional communication task. Assessment for learning is built into clear success criteria, quick checks, learner reflection and peer feedback.
