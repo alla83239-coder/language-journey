@@ -1824,6 +1824,7 @@ $$("#roles .role").forEach(btn => {
     $$("#roles .role").forEach(b => b.classList.remove("on"));
     btn.classList.add("on");
     document.body.dataset.role = btn.dataset.role;
+    saveMissionState();
     setTimeout(() => {
       $("#rolePanel").style.display = "none";
       $("#app").classList.add("on");
@@ -2266,7 +2267,7 @@ function saveMissionState() {
   try {
     const state = {
       role: document.body.dataset.role || "",
-      done: [...$$(".done-btn.done")].map(b => b.dataset.activity || b.closest(".activity")?.id || b.dataset.min),
+      done: [...$$(".done-btn.done")].map(b => b.dataset.act || b.closest(".activity")?.id || b.dataset.min),
       doneMin,
       fields: [...$$("textarea, input[type=text]")].map((el, i) => ({id: el.id || `field-${i}`, value: el.value})),
       activeSection: $(".sec-tab.on")?.dataset.sec || "A"
@@ -2289,7 +2290,7 @@ function restoreMissionState() {
     doneMin = 0;
     const savedDone = new Set(state.done || []);
     $$(".done-btn").forEach(btn => {
-      const key = btn.dataset.activity || btn.closest(".activity")?.id || btn.dataset.min;
+      const key = btn.dataset.act || btn.closest(".activity")?.id || btn.dataset.min;
       if (savedDone.has(key)) {
         btn.classList.add("done"); btn.textContent = "Done";
         btn.closest(".activity")?.classList.add("done");
