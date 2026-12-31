@@ -411,6 +411,38 @@ function renderBrief(m,l){
  '<div class="goal-list"><div class="goal-item">Understand and use the key language in context.</div><div class="goal-item">Communicate clearly with a colleague or audience.</div><div class="goal-item">Complete a practical task from the world of stage work.</div><div class="goal-item">Review your result using clear success criteria.</div></div>'+
  '<div class="strategy"><b>Success criteria:</b> the message is clear; the task is complete; the language target is used accurately; the tone is appropriate for a professional situation.</div>';
 }
+const U1_INTERACTIVE = {
+ '1A':[
+  ['Which phrase is correct?','interested in','interested on','interested at',0,'Adjectives such as interested are followed by in.'],
+  ['Which is a compound noun?','climate change','change climate','climatic changing',0,'Climate change is a noun + noun compound.'],
+  ['What is scanning?','Reading every word slowly','Looking quickly for specific information','Reading only the last paragraph',1,'Scanning means searching a text for specific details.']
+ ],
+ '1B':[
+  ['Choose the correct form: Dean usually ___ in the morning.','work','works','is work',1,'Present Simple describes routines; third-person singular takes -s.'],
+  ['Choose the correct form: This week he ___ at a health centre.','works','is working','work',1,'Present Continuous can describe a temporary activity around now.'],
+  ['Choose the correct question:','What Dean is doing now?','What does Dean doing now?','What is Dean doing now?',2,'Present Continuous questions use be + subject + verb-ing.']
+ ],
+ '1C':[
+  ['Choose the correct collocation: ___ a difference.','do','make','take',1,'The collocation is make a difference.'],
+  ['Choose the correct collocation: ___ the housework.','make','do','have',1,'The collocation is do the housework.'],
+  ['Which is a polite question for personal information?','Tell me your address.','Where are you from?','You live where?',1,'Where are you from? is a natural, polite question.']
+ ],
+ '1D':[
+  ['Choose the correct article: ___ International Express is a train in New York.','A','The','—',1,'The is used for a specific named service in this sentence.'],
+  ['Choose the correct form: She ___ on well with her new neighbours.','gets','gets to','gets over',0,'Get on (with) means have a good relationship.'],
+  ['Choose the correct article: New York is ___ multicultural city.','a','the','—',0,'Use a before a singular countable noun when it is first mentioned.']
+ ],
+ '1E':[
+  ['Which opening is suitable for an informal email to a friend?','Dear Sir or Madam,','Hi Sam,','To whom it may concern,',1,'Hi + first name is an appropriate informal greeting.'],
+  ['What should the first paragraph usually do?','Introduce the reason for writing','List unrelated vocabulary','Repeat the closing phrase',0,'The opening paragraph establishes the purpose and context.'],
+  ['Which closing is informal?','Yours faithfully,','Best wishes,','Respectfully submitted,',1,'Best wishes is a common informal email closing.']
+ ],
+ 'Review 1':[
+  ['Choose the correct form: They ___ rehearsing at the moment.','are','is','do',0,'They takes are; at the moment signals Present Continuous.'],
+  ['Choose the correct collocation: ___ your best.','make','do','take',1,'The fixed expression is do your best.'],
+  ['Choose the correct article: I saw ___ interesting show.','a','an','the',1,'Use an before a vowel sound.']
+ ]
+};
 function renderExplore(m,l){
  const seq=m.id==='u1'?(U1_TASK_SEQUENCES[l.title.split(' · ')[0]]||U1_TASK_SEQUENCES['Review 1']):null;
  const current=seq?seq[Math.min(activeU1Task,seq.length-1)]:null;
@@ -425,6 +457,7 @@ function renderExplore(m,l){
  (seq?'':'<div class="strategy"><b>Reading / listening strategy:</b> '+esc(m.strategy)+'</div>')+
  (tracks.length?'<div class="listening-panel"><div class="eyebrow">INSIGHT AUDIO · UNIT 1</div><p>'+esc(l.audioLabel||'Original course audio')+'</p>'+audio+'<div class="audio-pending">Оригинальные аудиофайлы будут доступны после загрузки MP3 в папку курса.</div></div>':'')+
  (seq?'<div class="content-card"><h3>YOUR TASK</h3><p>'+esc(taskPrompt)+'</p><p><b>Check your work:</b> проверь полноту ответа, точность языка и соответствие заданию. В парной работе сравни ответ с партнёром и объясни свой выбор.</p></div>':'<div class="content-card"><h3>THINK & RESPOND</h3><p>'+esc(l.prompt)+'</p></div>')+
+ (seq?(()=>{const bank=U1_INTERACTIVE[l.title.split(' · ')[0]]||U1_INTERACTIVE['Review 1'];const q=bank[activeU1Task%bank.length];return '<div class="quiz u1-live-quiz"><div class="q-label">INTERACTIVE CHECK · TASK '+(activeU1Task+1)+'</div><h3>'+esc(q[0])+'</h3>'+q.slice(1,4).map((o,i)=>'<label class="option"><input type="radio" name="u1live" value="'+i+'"><span>'+esc(o)+'</span></label>').join('')+'<div class="button-row"><button class="btn" data-action="check-u1" data-answer="'+q[4]+'" data-why="'+esc(q[5]).replace(/"/g,'&quot;')+'">CHECK ANSWER</button></div><div id="u1LiveFeedback" class="quiz-feedback"></div></div>'})():'')+
  '<label class="field-label">'+(seq?'YOUR ANSWER · NOTES & WRITTEN WORK':'MY IDEAS · NOTES')+'</label><textarea class="student-input" data-draft="explore" placeholder="'+(seq?'Запиши ответы на вопросы, примеры, аргументы или полный текст задания…':'Запиши ключевые идеи, новые слова или ответ на вопрос…')+'">'+esc(getDraft(m,l,'explore'))+'</textarea>'+
  '<div class="button-row"><button class="btn secondary" data-action="speak" data-text="'+esc(seq?current[1]:l.input).replace(/"/g,'&quot;')+'">▶ '+(seq?'READ INSTRUCTION ALOUD':'READ TEXT ALOUD')+'</button></div>';
 }
@@ -508,7 +541,7 @@ function openPortfolio(){
 function continueLearning(){const next=MODULES.find(m=>m.lessons.some((l,i)=>!isDone(m.id,i)))||MODULES[0];const ix=next.lessons.findIndex((l,i)=>!isDone(next.id,i));openModule(next.id,Math.max(0,ix),0)}
 function printPage(){window.print()}
 function action(e){
- const b=e.target.closest('[data-action]');if(!b)return;
+ const target=e.target instanceof Element?e.target:e.target.parentElement;const b=target&&target.closest('[data-action]');if(!b)return;
  const a=b.dataset.action;
  if(a==='home')renderHome();
  else if(a==='open-module')openModule(b.dataset.id);
@@ -518,6 +551,7 @@ function action(e){
  else if(a==='back-module')renderHome();
  else if(a==='finish-lesson')finishLesson();
  else if(a==='check-quiz')checkQuiz();
+ else if(a==='check-u1'){const sel=document.querySelector('input[name="u1live"]:checked'),f=document.getElementById('u1LiveFeedback');if(!sel){f.innerHTML='<span class="bad">Выбери вариант ответа.</span>'}else if(Number(sel.value)===Number(b.dataset.answer)){f.innerHTML='<span class="good">✓ Верно. '+esc(b.dataset.why)+' </span>'}else{f.innerHTML='<span class="bad">Пока неверно. Перечитай вопрос и попробуй ещё раз.</span>'}}
  else if(a==='listen-lesson'){const audio=document.getElementById('insightAudio');if(audio)audio.play().catch(()=>toast('Аудиофайл пока не загружен в assets/audio/unit-1/.'));else toast('Оригинальная запись Insight будет доступна после импорта аудиоархива.')}
  else if(a==='check-listening'){const q=LISTENING_CHECKS[activeModule.id],sel=document.querySelector('input[name="listenChoice"]:checked'),f=document.getElementById('listenFeedback');if(!sel){f.innerHTML='<span class="bad">Listen and choose an answer first.</span>'}else if(Number(sel.value)===q.a){f.innerHTML='<span class="good">Correct. '+esc(q.why)+'</span>';const award='listen_'+key(activeModule.id,activeLesson);if(!state.done.includes(award)){state.done.push(award);state.xp+=4;save()}}else{f.innerHTML='<span class="bad">Not quite. Listen again and focus on the key information.</span>'}}
  else if(a==='decision'){const m=activeModule,s=({u1:1,u2:0,u3:1,u4:1,u5:0,u6:0,u7:1,u8:1,u9:1,u10:0})[m.id];const choice=Number(b.dataset.choice),f=document.getElementById('decisionFeedback');if(choice===s){f.innerHTML='<span class="good">Профессионально обоснованный выбор. Ты учёл(ла) контекст и последствия. Объясни, какие факты повлияли на решение.</span>';const award='decision_'+key(m.id,activeLesson);if(!state.done.includes(award)){state.done.push(award);state.xp+=3;save()}}else f.innerHTML='<span class="bad">Это решение может создать дополнительные риски. Сравни последствия и попробуй ещё раз.</span>'}
@@ -540,7 +574,7 @@ function action(e){
  else if(a==='download-entry'){const v=state.reflections[b.dataset.key];if(v)downloadText(v.title,v.unit+'\\n'+v.text)}
  else if(a==='continue')continueLearning();
 }
-document.addEventListener('click',action);
+document.addEventListener('click',action,true);
 renderNav();
 const courseParams=new URLSearchParams(window.location.search);
 const requestedModule=courseParams.get('module');
