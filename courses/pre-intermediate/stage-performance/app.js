@@ -284,7 +284,7 @@ const view=document.getElementById('view');
 const moduleNav=document.getElementById('moduleNav');
 function loadState(){try{return JSON.parse(localStorage.getItem(STORE))||{done:[],xp:0,answers:{},drafts:{},reflections:{},globals:[],visited:[]}}catch(e){return{done:[],xp:0,answers:{},drafts:{},reflections:{},globals:[],visited:[]}}}
 function save(){localStorage.setItem(STORE,JSON.stringify(state));updateStats()}
-function updateStats(){const lessonsDone=state.done.filter(x=>!['quiz_','order_','listen_','decision_'].some(p=>String(x).startsWith(p))).length;document.getElementById('xpTotal').textContent=state.xp;document.getElementById('mobileProgress').textContent=lessonsDone+' / 40'}
+function updateStats(){const lessonsDone=state.done.filter(x=>!['quiz_','order_','listen_','decision_'].some(p=>String(x).startsWith(p))).length;document.getElementById('xpTotal').textContent=state.xp;document.getElementById('mobileProgress').textContent=lessonsDone+' / '+(MODULES.reduce((n,m)=>n+m.lessons.length,0))}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200)}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function key(m,l){return m+'_'+l}
