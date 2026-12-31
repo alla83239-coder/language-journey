@@ -51,7 +51,7 @@ body{background:radial-gradient(ellipse at 70% -20%,#eadce6 0,transparent 42%),l
 /* STAGE ENGLISH · EDITORIAL TEAL / OCHRE / CORAL THEME */
 :root{--bg:#edf1ed;--panel:#fffefa;--panel2:#e8efeb;--paper:#20343a;--muted:#61747a;--muted2:#829398;--line:#d5e0dc;--gold:#b7833d;--gold2:#80551f;--red:#bd6556;--red2:#d07b68;--cream:#fffaf0;--green:#36775e;--shadow:0 18px 48px #19343a18}
 body{background:linear-gradient(180deg,#edf2ef 0%,#e7eeeb 100%);color:var(--paper)}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,#f1f3eeed 0%,#f1f3eecf 50%,#e8eeead9 100%),url("https://resource.myaiart.io/myaiart/generated/image/5f0c34eaa46943049e04f80cc298af64.jpg") center/cover no-repeat;opacity:.38}
+body{background:linear-gradient(90deg,#f1f3eeed 0%,#f1f3eecf 50%,#e8eeead9 100%),url("https://resource.myaiart.io/myaiart/generated/image/5f0c34eaa46943049e04f80cc298af64.jpg") center/cover fixed no-repeat}
 .topbar{background:#fbfcf8ed;border-bottom:1px solid #d5e0dc;box-shadow:0 5px 25px #23433b0c}
 .brand-mark{background:linear-gradient(145deg,#fffefa,#e6eee8);border-color:#b7833d;color:#80551f}
 .level-pill,.xp-pill{color:#80551f;border-color:#c49b5c66}.xp-pill{background:#f3e7d2}
@@ -99,3 +99,5 @@ body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradi
 audio{width:100%;margin:8px 0;accent-color:#b7833d}
 .audio-meta{font-size:8px;color:#71827e;letter-spacing:.05em}
 @media(max-width:760px){.hero{background-position:62% center}.module-header{background-position:62% center}}
+
+.exercise-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:10px 12px;border:1px solid #d5e0dc;border-radius:12px;background:#f7faf6}.exercise-nav span{font-size:8px;letter-spacing:.12em;font-weight:800;color:#80551f;white-space:nowrap}.exercise-screen{display:flex;gap:14px;align-items:flex-start;padding:20px;margin:12px 0 16px;border:1px solid #d6e2db;border-radius:14px;background:linear-gradient(120deg,#f5f8f2,#fffaf0)}.exercise-screen h3{margin:0 0 8px;color:#29474a;font:400 22px Georgia,serif}.exercise-screen p{margin:0;color:#586d70;font-size:11px;line-height:1.8}.exercise-screen .exercise-number{width:42px;height:42px;font-size:12px}.audio-track{padding:8px 0;border-bottom:1px solid #dce5df}.audio-track:last-of-type{border-bottom:0}.audio-track label{display:block;color:#80551f;font-size:9px;font-weight:800;margin-bottom:4px}
