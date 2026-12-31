@@ -7,7 +7,7 @@ const U1_TASK_SEQUENCES = {
   ['Vocabulary · Feelings','Find the adjectives used to describe feelings and complete the adjective + preposition patterns from the lesson.'],
   ['Vocabulary · Compound nouns','Identify compound nouns in the unit and explain how the two parts create one meaning.'],
   ['Speaking','Discuss environmental changes and the role of young activists. Support your opinion with an example.'],
-  ['Workbook · p. 3','Complete the adjective + preposition and compound noun practice; finish with the routines task.']
+  ['Workbook · p. 3','Complete the adjective + preposition and compound noun practice; finish with the routines task and record your lesson Can-do reflection.']
  ],
  '1B':[
   ['Lead-in','Discuss volunteering: what do volunteers do, why do they volunteer and what skills can they develop?'],
@@ -17,7 +17,7 @@ const U1_TASK_SEQUENCES = {
   ['Critical thinking · Voluntourism','Complete the voluntourism gap-fill and discuss benefits and possible problems.'],
   ['Listening · Audio 1.1','Listen to Carlos and Rosie describing their projects. Identify who does what, where and why.'],
   ['Speaking / podcast','Plan a short podcast about a volunteering project connected with your future profession.'],
-  ['Workbook · p. 4','Complete Present Simple / Present Continuous practice and the volunteering project task.']
+  ['Workbook · p. 4','Complete Present Simple / Present Continuous practice and the volunteering project task; finish with a short Can-do self-check.']
  ],
  '1C':[
   ['Lead-in · Audio 1.2','Listen to the introduction and identify the topic and the context of couchsurfing.'],
@@ -26,7 +26,7 @@ const U1_TASK_SEQUENCES = {
   ['Functional language · Audio 1.4','Listen to the dialogue and notice how speakers ask for and give personal information.'],
   ['Listening · Audio 1.5','Complete the dialogue using the information you hear. Check the completed exchange against the recording.'],
   ['Speaking','Create and perform a dialogue between a visitor and a host. Ask for personal information politely.'],
-  ['Workbook · p. 5','Complete make/do, free-time vocabulary and listening/dialogue practice.']
+  ['Workbook · p. 5','Complete make/do, free-time vocabulary and listening/dialogue practice; finish with a short Can-do self-check.']
  ],
  '1D':[
   ['Lead-in / reading','Read about the International Express train No. 7 in New York. Identify how the train connects different communities.'],
@@ -36,7 +36,7 @@ const U1_TASK_SEQUENCES = {
   ['Video · Welcome refugees','Watch the Unit 1 documentary video. Use the accompanying worksheet: predict, answer comprehension questions, correct errors, summarise and react.'],
   ['Video vocabulary','Complete the worksheet vocabulary matching and sentence-completion activities.'],
   ['Group task · Welcome newcomers','Create a poster for people who are new to a community or country. Present practical, welcoming information using the worksheet expressions.'],
-  ['Workbook · pp. 6–8, p. 84','Complete phrasal verbs with get, articles and the reading task about school life in South Korea; use the grammar reference to check articles.']
+  ['Workbook · pp. 6–8, p. 84','Complete phrasal verbs with get, articles and the reading task about school life in South Korea; use the grammar reference to check articles and finish with a Can-do self-check.']
  ],
  '1E':[
   ['Writing strategy · Preparing to write','Identify the purpose, reader and register before drafting.'],
@@ -46,14 +46,14 @@ const U1_TASK_SEQUENCES = {
   ['Plan','Make notes for each paragraph before writing. Select details relevant to the reader.'],
   ['Write','Draft an informal email with an appropriate greeting, clear paragraphs and friendly closing.'],
   ['Check','Use the Student’s Book checklist to check content, organisation, register and accuracy.'],
-  ['Workbook · p. 9','Complete the informal email practice and apply the same planning and checking strategy.']
+  ['Workbook · p. 9','Complete the informal email practice and apply the same planning and checking strategy; finish with a Can-do self-check.']
  ],
  'Review 1':[
   ['Vocabulary review','Review Unit 1 vocabulary, including compound nouns and adjective + preposition patterns.'],
   ['make / do','Complete the Review 1 make/do tasks and explain the collocations.'],
   ['Grammar review · Tenses','Review Present Simple and Present Continuous. Choose forms according to meaning and time reference.'],
   ['Grammar review · Articles','Complete the article tasks: a/an, the and zero article.'],
-  ['Workbook reflection','Complete the Unit 1 self-assessment / Can-do checklist after checking the relevant Workbook reflection page in the printed edition.']
+  ['Workbook reflection','Complete the Unit 1 self-assessment / Can-do checklist. The extracted PDF shows “Assess your progress” on PDF page 10; the Teacher Guide refers to Can-do statements on printed page 11, so verify the printed pagination in the physical edition.']
  ]
 };
 const MODULES = [
