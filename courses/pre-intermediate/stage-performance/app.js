@@ -425,14 +425,48 @@ function renderExplore(m,l){
  '<div class="listening-panel"><div class="eyebrow">INSIGHT AUDIO · UNIT 1</div><p>'+esc(l.audioLabel||'Для этого урока отдельная запись не указана.')+'</p>'+audio+'<div class="audio-pending">Аудиоплееры подключены к отдельным файлам Unit 1. Если дорожка не запускается, проверь наличие MP3 в папке assets/audio/unit-1/; названия и порядок дорожек соответствуют комплекту Insight.</div></div>'+
  '<div class="content-card"><h3>THINK & RESPOND</h3><p>'+esc(l.prompt)+'</p></div>'+
  '<label class="field-label">MY IDEAS · NOTES</label><textarea class="student-input" data-draft="explore" placeholder="Запиши ключевые идеи, новые слова или ответ на вопрос…">'+esc(getDraft(m,l,'explore'))+'</textarea>'+
- '<div class="button-row"><button class="btn secondary" data-action="speak" data-text="'+esc(l.input).replace(/"/g,'&quot;')+'">▶ LISTEN TO THE TEXT</button></div>';
+ '<div class="button-row"><button class="btn secondary" data-action="speak" data-text="'+esc(l.input).replace(/"/g,'&quot;')+'">▶ READ TEXT ALOUD</button></div>';
 }
+const U1_LANGUAGE_PRACTICE = {
+ '1A':[
+  ['Adjectives + prepositions','Complete the patterns: interested ___; keen ___; ashamed ___; anxious ___; proud ___; fed up ___; afraid ___; excited ___. Then write four true sentences about your feelings.','in · on · of · about · of · with · of · about'],
+  ['Compound nouns','Build and explain ten compound nouns from the Student’s Book word bank. Then write six sentences using the compounds.','Examples: computer program, parking ticket, credit card, shopping bag, concert ticket, birthday card, key ring, car park, game centre, keyboard keys.'],
+  ['Scanning','Without rereading the whole article, scan for the seven details in SB 1A exercise 3. Underline the key word in each question before searching.','Use names, dates, numbers and places as scanning anchors.']
+ ],
+ '1B':[
+  ['Present Simple or Present Continuous?','Complete: Dean usually ___ (start) work at 7.00. At the moment he ___ (talk) to us. This week the volunteers ___ (lay) water pipes. Explain each choice.','starts · is talking · are laying'],
+  ['Question formation','Make questions: What / Dean / do / at the moment? Do / he / always / work / in the mornings? What / volunteers / do / this weekend?','What is Dean doing at the moment? Does he always work in the mornings? What are the volunteers doing this weekend?'],
+  ['Voluntourism · tense choice','Complete the Workbook-style practice: Many young people ___ (travel) abroad every year. Right now hundreds of volunteers ___ (work) in South America. Matt ___ (teach) English at the moment.','travel · are working · is teaching']
+ ],
+ '1C':[
+  ['Make or do?','Choose the correct verb: ___ a choice; ___ a difference; ___ a meal; ___ the housework; ___ your best; ___ a mistake; ___ friends; ___ a phone call.','make a choice; make a difference; make a meal; do the housework; do your best; make a mistake; make friends; make a phone call'],
+  ['Personal questions','Complete the useful phrases from SB 1C: How do you ___? Where ___ you from? What’s it ___ there? What do you think ___? What do you do ___?','know; are; like; of; for a living'],
+  ['Dialogue practice','Role-play a first conversation with a visitor. Ask about name, origin, current city, work/studies and interests. Respond naturally; do not turn it into an interview.','Use follow-up questions and responses such as “Really?”, “Me too!” and “Actually, …”.']
+ ],
+ '1D':[
+  ['Phrasal verbs with get','Find the phrasal verbs with get in the Unit 1D reading. Match each to its meaning in context, then write one travel-related example for each.','Use the exact expressions and meanings from the Student’s Book text; check the context rather than translating get on its own.'],
+  ['Articles · a/an, the or zero','Choose: ___ train in New York; ___ people from many countries; ___ city’s communities; travel by ___ train. Explain the reference and general/specific meaning.','the train; people; the city’s communities; train'],
+  ['Article editing','Edit a short paragraph about a multicultural city. Mark every noun phrase and justify the article choice: first mention, specific reference, general plural/uncountable or fixed expression.','Check each noun phrase separately; do not add the to general plural or uncountable nouns.']
+ ],
+ '1E':[
+  ['Informal email register','Rewrite formal phrases for a friend: “I am writing to inform you”; “I would be pleased if you replied”; “Yours sincerely”.','“Just wanted to tell you…”; “Write back soon!”; “Love,” / “Best,”'],
+  ['Similarities and differences','Use: a lot in common, nothing in common, similar to, unlike, in contrast, neither. Write six sentences about your family’s interests.','Check the grammatical pattern after each expression.'],
+  ['Email organisation','Plan four paragraphs: opening and reason for writing; main information; details/questions for the reader; friendly closing. Check short forms and an informal tone.','Use the SB model “Changing Places” as the structural reference, not as text to copy.']
+ ],
+ 'Review 1':[
+  ['Vocabulary retrieval','Without looking at notes, write eight adjective + preposition combinations and ten compound nouns from Unit 1. Check and correct them.','Compare with SB 1A and Workbook Unit 1 vocabulary pages.'],
+  ['Tense contrast','Write three Present Simple sentences about routines/facts and three Present Continuous sentences about current activities or future arrangements.','Explain the time reference in each sentence.'],
+  ['Articles','Write a short paragraph about your city. Use a/an, the and zero article. Underline each noun phrase and justify the choice.','Check against Unit 1D Grammar Insight and Workbook article practice.']
+ ]
+};
 function renderLanguage(m,l){
  const q=m.quiz[activeLesson%m.quiz.length];
- return '<div class="eyebrow">LANGUAGE LAB · GRAMMAR & VOCABULARY</div><h2>Make the language work</h2><p class="lead">Сначала найди языковую закономерность в контексте. Затем проверь, насколько уверенно ты можешь использовать её в своей профессиональной ситуации.</p>'+
- '<div class="content-card"><h3>GRAMMAR FOCUS</h3><p><b style="color:var(--gold2)">'+esc(m.grammar)+'</b><br><br>'+esc(m.grammarNote)+'</p></div>'+
+ const practice=m.id==='u1'?(U1_LANGUAGE_PRACTICE[l.title.split(' · ')[0]]||U1_LANGUAGE_PRACTICE['Review 1']):[];
+ return '<div class="eyebrow">LANGUAGE LAB · GRAMMAR & VOCABULARY</div><h2>Make the language work</h2><p class="lead">Языковой практикум построен по лексико-грамматическому содержанию соответствующего урока Insight. Сначала выполни задания, затем проверь себя и перенеси языковые модели в профессиональную ситуацию.</p>'+
+ '<div class="content-card"><h3>GRAMMAR FOCUS · INSIGHT UNIT 1</h3><p><b style="color:var(--gold2)">'+esc(m.grammar)+'</b><br><br>'+esc(m.grammarNote)+'</p></div>'+
  '<div class="model"><b>MODEL IN CONTEXT</b><br>'+m.model+'</div>'+
  '<div class="vocab-grid">'+m.vocab.map(v=>'<div class="vocab-item"><b>'+esc(v[0])+'</b><small>'+esc(v[1])+'</small></div>').join('')+'</div>'+
+ (practice.length?'<div class="content-card"><h3>LESSON-SPECIFIC PRACTICE · '+esc(l.title)+'</h3>'+practice.map((p,i)=>'<div class="language-practice"><span class="act-num">PRACTICE '+(i+1)+'</span><h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p><details class="answer-key"><summary>Показать подсказку / ключ</summary><p>'+esc(p[2])+'</p></details></div>').join('')+'</div>':'')+
  '<div class="quiz"><div class="q-label">QUICK CHECK · QUESTION '+(activeLesson+1)+'</div><h3>'+esc(q.q)+'</h3>'+q.opts.map((o,i)=>'<label class="option"><input type="radio" name="quiz" value="'+i+'"> <span>'+esc(o)+'</span></label>').join('')+'<div class="button-row"><button class="btn" data-action="check-quiz">CHECK ANSWER</button><button class="btn dark" data-action="speak" data-text="'+esc(q.q).replace(/"/g,'&quot;')+'">▶ LISTEN</button></div><div id="quizFeedback" class="quiz-feedback"></div></div>'+
  '<div class="strategy"><b>Remember:</b> не просто угадай правильную форму. Объясни, почему она подходит к смыслу и ситуации.</div>';
 }
