@@ -583,7 +583,7 @@ function action(e){
  else if(a==='download-entry'){const v=state.reflections[b.dataset.key];if(v)downloadText(v.title,v.unit+'\\n'+v.text)}
  else if(a==='continue')continueLearning();
 }
-document.addEventListener('click',action,true);
+document.addEventListener('click',function(e){const t=e.target;const el=t&&t.nodeType===1?t:t&&t.parentElement;const b=el&&el.closest?el.closest('[data-action]'):null;if(!b)return;e.preventDefault();action({target:b,preventDefault:function(){}})},true);
 renderNav();
 const courseParams=new URLSearchParams(window.location.search);
 const requestedModule=courseParams.get('module');
