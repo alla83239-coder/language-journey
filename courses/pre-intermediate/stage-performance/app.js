@@ -413,38 +413,6 @@ function renderBrief(m,l){
 }
 const U1_INTERACTIVE = {
  '1A':[
-  ['Which phrase is correct?','interested in','interested on','interested at',0,'Adjectives such as interested are followed by in.'],
-  ['Which is a compound noun?','climate change','change climate','climatic changing',0,'Climate change is a noun + noun compound.'],
-  ['What is scanning?','Reading every word slowly','Looking quickly for specific information','Reading only the last paragraph',1,'Scanning means searching a text for specific details.']
- ],
- '1B':[
-  ['Choose the correct form: Dean usually ___ in the morning.','work','works','is work',1,'Present Simple describes routines; third-person singular takes -s.'],
-  ['Choose the correct form: This week he ___ at a health centre.','works','is working','work',1,'Present Continuous can describe a temporary activity around now.'],
-  ['Choose the correct question:','What Dean is doing now?','What does Dean doing now?','What is Dean doing now?',2,'Present Continuous questions use be + subject + verb-ing.']
- ],
- '1C':[
-  ['Choose the correct collocation: ___ a difference.','do','make','take',1,'The collocation is make a difference.'],
-  ['Choose the correct collocation: ___ the housework.','make','do','have',1,'The collocation is do the housework.'],
-  ['Which is a polite question for personal information?','Tell me your address.','Where are you from?','You live where?',1,'Where are you from? is a natural, polite question.']
- ],
- '1D':[
-  ['Choose the correct article: ___ International Express is a train in New York.','A','The','—',1,'The is used for a specific named service in this sentence.'],
-  ['Choose the correct form: She ___ on well with her new neighbours.','gets','gets to','gets over',0,'Get on (with) means have a good relationship.'],
-  ['Choose the correct article: New York is ___ multicultural city.','a','the','—',0,'Use a before a singular countable noun when it is first mentioned.']
- ],
- '1E':[
-  ['Which opening is suitable for an informal email to a friend?','Dear Sir or Madam,','Hi Sam,','To whom it may concern,',1,'Hi + first name is an appropriate informal greeting.'],
-  ['What should the first paragraph usually do?','Introduce the reason for writing','List unrelated vocabulary','Repeat the closing phrase',0,'The opening paragraph establishes the purpose and context.'],
-  ['Which closing is informal?','Yours faithfully,','Best wishes,','Respectfully submitted,',1,'Best wishes is a common informal email closing.']
- ],
- 'Review 1':[
-  ['Choose the correct form: They ___ rehearsing at the moment.','are','is','do',0,'They takes are; at the moment signals Present Continuous.'],
-  ['Choose the correct collocation: ___ your best.','make','do','take',1,'The fixed expression is do your best.'],
-  ['Choose the correct article: I saw ___ interesting show.','a','an','the',1,'Use an before a vowel sound.']
- ]
-};
-const U1_INTERACTIVE = {
- '1A':[
   {q:'Which sentence uses an adjective + preposition correctly?',o:['I am interested on climate action.','I am interested in climate action.','I am interested at climate action.'],a:1,why:'The correct pattern is interested in.'},
   {q:'Choose the correct compound noun.',o:['shopping list','list shopping','shoppinging list'],a:0,why:'Shopping list is a noun + noun compound.'},
   {q:'Which action is a realistic way to reduce waste?',o:['Use a reusable bottle.','Leave lights on all day.','Throw recyclable paper away.'],a:0,why:'A reusable bottle reduces single-use plastic.'}
