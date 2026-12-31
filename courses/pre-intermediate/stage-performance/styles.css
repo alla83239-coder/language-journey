@@ -125,3 +125,11 @@ body{background:linear-gradient(90deg,rgba(244,246,241,.94),rgba(239,243,238,.86
 .note{color:#34484b;background:#fffaf0;border-color:#a87535}
 .audio-pending{color:#4b5c5e;background:#fffdf8}
 @media(max-width:760px){body{background-attachment:scroll}.hero,.module-header{background-position:62% center}}
+
+/* Insight Unit 1 source-aligned practice */
+.language-practice{padding:18px 0;border-top:1px solid var(--line);margin-top:14px}
+.language-practice h4{margin:10px 0 8px;color:var(--ink);font-size:1rem}
+.language-practice p{line-height:1.7;color:var(--ink)}
+.answer-key{margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.answer-key summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.82rem}
+.answer-key p{margin:10px 0 2px;color:var(--muted);font-size:.86rem;line-height:1.6}
