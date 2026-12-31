@@ -1,7 +1,7 @@
 const MODULES = [
 {
- id:'u1', n:'01', title:'The Company: Find Your Place', source:'Insights Unit 1 · identity, feelings and everyday communication',
- question:'What makes a strong ensemble?',
+ id:'u1', n:'01', title:'Unit 1 · People and Places', source:'Insight Pre-Intermediate · Unit 1 · lessons 1A–1E + Review 1',
+ question:'How do people, places and experiences shape our world?',
  context:'You have joined an international theatre company. The team is preparing a new production, and every member needs to introduce themselves, understand the rehearsal routine and communicate with colleagues.',
  grammar:'Present simple & present continuous · Articles',
  grammarNote:'Use the present simple for routines, facts and regular responsibilities: “The stage manager checks the call sheet every morning.” Use the present continuous for actions happening now or temporary situations: “The actors are rehearsing Scene Two today.” Use a/an for a singular countable noun mentioned for the first time, and the for something specific or already known.',
@@ -318,7 +318,7 @@ function renderModule(){
  const names=['MISSION BRIEF','EXPLORE THE CONTEXT','LANGUAGE LAB','REHEARSAL ROOM','DECISION LAB','PROJECT STUDIO'];
  view.innerHTML='<div class="module-header"><div class="source-line">'+esc(m.source)+'</div><h1>'+esc(m.title)+'</h1><p>'+esc(m.context)+'</p></div>'+
  (m.id==='u1'?'<div class="note" style="margin:14px 0"><b>Дополнительный проект:</b> Dream Casting сохранён отдельно и не заменяет последовательность Insight 1A–1E и Review 1. <a href="missions/unit-01/">Открыть Dream Casting →</a></div>':'')+'<div class="section-heading"><h2>Lessons in this module</h2><p>'+done+' OF 4 COMPLETED</p></div><div class="lesson-list">'+lessonBtns+'</div>'+
- '<section class="lesson-panel"><div class="lesson-top"><span class="phase">'+names[activeStep]+'</span><span class="stepcount">LESSON '+(activeLesson+1)+' / 4 · STEP '+(activeStep+1)+' / 6</span></div><div class="step-progress"><i style="width:'+((activeStep+1)/6*100)+'%"></i></div><div class="lesson-body">'+pages[activeStep]+'</div><div class="lesson-actions"><div class="left"><button class="btn dark" data-action="back-module">← MODULES</button><span class="saved-note">Черновики сохраняются автоматически</span></div><div class="right">'+(activeStep>0?'<button class="btn secondary" data-action="step" data-delta="-1">← НАЗАД</button>':'')+(activeStep<5?'<button class="btn" data-action="step" data-delta="1">ДАЛЕЕ →</button>':'<button class="btn" data-action="finish-lesson">'+(isDone(m.id,activeLesson)?'ЗАНЯТИЕ ЗАВЕРШЕНО ✓':'ЗАВЕРШИТЬ ЗАНЯТИЕ ✓')+'</button>')+'</div></div></section>';
+ '<section class="lesson-panel"><div class="lesson-top"><span class="phase">'+names[activeStep]+'</span><span class="stepcount">LESSON '+(activeLesson+1)+' / '+m.lessons.length+' · STEP '+(activeStep+1)+' / 6</span></div><div class="step-progress"><i style="width:'+((activeStep+1)/6*100)+'%"></i></div><div class="lesson-body">'+pages[activeStep]+'</div><div class="lesson-actions"><div class="left"><button class="btn dark" data-action="back-module">← MODULES</button><span class="saved-note">Черновики сохраняются автоматически</span></div><div class="right">'+(activeStep>0?'<button class="btn secondary" data-action="step" data-delta="-1">← НАЗАД</button>':'')+(activeStep<5?'<button class="btn" data-action="step" data-delta="1">ДАЛЕЕ →</button>':'<button class="btn" data-action="finish-lesson">'+(isDone(m.id,activeLesson)?'ЗАНЯТИЕ ЗАВЕРШЕНО ✓':'ЗАВЕРШИТЬ ЗАНЯТИЕ ✓')+'</button>')+'</div></div></section>';
  if(activeStep===2)bindQuiz(m,l); if(activeStep===4)bindDecisionDrag();
  bindDraft(m,l);
 }
@@ -369,7 +369,7 @@ function renderProduction(m,l){
 }
 function getDraft(m,l,type){return state.drafts[key(m.id,activeLesson)+'_'+type]||''}
 function bindDraft(m,l){document.querySelectorAll('[data-draft]').forEach(el=>{el.addEventListener('input',()=>{state.drafts[key(m.id,activeLesson)+'_'+el.dataset.draft]=el.value;save()})})}
-function bindQuiz(m,l){const q=m.quiz[activeLesson%4];const existing=state.answers[key(m.id,activeLesson)];if(existing!==undefined){const radio=document.querySelector('input[name="quiz"][value="'+existing.choice+'"]');if(radio)radio.checked=true;const f=document.getElementById('quizFeedback');if(f)f.innerHTML='<span class="'+(existing.correct?'good':'bad')+'">'+(existing.correct?'✓ '+esc(q.why):'Not quite. Try again and check the rule above.')+'</span>'}}
+function bindQuiz(m,l){const q=m.quiz[activeLesson%m.quiz.length];const existing=state.answers[key(m.id,activeLesson)];if(existing!==undefined){const radio=document.querySelector('input[name="quiz"][value="'+existing.choice+'"]');if(radio)radio.checked=true;const f=document.getElementById('quizFeedback');if(f)f.innerHTML='<span class="'+(existing.correct?'good':'bad')+'">'+(existing.correct?'✓ '+esc(q.why):'Not quite. Try again and check the rule above.')+'</span>'}}
 function checkQuiz(){
  const m=activeModule,l=activeLesson,q=m.quiz[l%m.quiz.length],sel=document.querySelector('input[name="quiz"]:checked');
  const f=document.getElementById('quizFeedback');if(!sel){f.innerHTML='<span class="bad">Choose an answer first.</span>';return}
