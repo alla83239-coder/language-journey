@@ -556,7 +556,7 @@ function action(e){
  else if(a==='check-quiz')checkQuiz();
  else if(a==='check-explore'){
   const m=activeModule,code=m.lessons[activeLesson].title.split(' · ')[0],qs=U1_INTERACTIVE[code]||U1_INTERACTIVE['Review 1'];let score=0,answered=0;
-  qs.forEach((q,i)=>{const sel=document.querySelector('input[name="u1q'+i+'"]:checked'),f=document.getElementById('u1feedback'+i);if(!sel){f.innerHTML='<span class="bad">Выбери ответ.</span>';return}answered++;if(Number(sel.value)===q.a){score++;f.innerHTML='<span class="good">✓ '+esc(q.why)+'</span>'}else f.innerHTML='<span class="bad">Не совсем. '+esc(q.why)+'</span>'}});
+  qs.forEach((q,i)=>{const sel=document.querySelector('input[name="u1q'+i+'"]:checked'),f=document.getElementById('u1feedback'+i);if(!sel){f.innerHTML='<span class="bad">Выбери ответ.</span>';return}answered++;if(Number(sel.value)===q.a){score++;f.innerHTML='<span class="good">✓ '+esc(q.why)+'</span>'}else f.innerHTML='<span class="bad">Не совсем. '+esc(q.why)+'</span>'});
   document.getElementById('exploreScore').innerHTML=answered===qs.length?'<b>Результат: '+score+' / '+qs.length+'</b>':'Ответь на все вопросы: '+answered+' / '+qs.length;
   if(answered===qs.length&&score===qs.length){const award='u1check_'+key(m.id,activeLesson);if(!state.done.includes(award)){state.done.push(award);state.xp+=5;save()}}
  }
