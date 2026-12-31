@@ -445,7 +445,7 @@ function checkQuiz(){
 function nextStep(delta){activeStep=Math.max(0,Math.min(5,activeStep+delta));renderModule()}
 function finishLesson(){
  const k=key(activeModule.id,activeLesson);if(!state.done.includes(k)){state.done.push(k);state.xp+=20;toast('Занятие завершено · +20 XP')}else toast('Это занятие уже отмечено как завершённое.');
- save();if(activeLesson<activeModule.lessons.length-1){activeLesson++;activeStep=0;renderModule()}else{activeStep=4;renderModule()}
+ save();if(activeLesson<activeModule.lessons.length-1){activeLesson++;activeStep=0;activeU1Task=0;renderModule()}else{activeStep=4;renderModule()}
 }
 function savePortfolio(){
  const m=activeModule,l=m.lessons[activeLesson],text=state.drafts[key(m.id,activeLesson)+'_production']||'';
