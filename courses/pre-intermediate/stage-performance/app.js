@@ -337,7 +337,7 @@ let dictionaryIndex=0,dictionaryFlipped=false;
 
 const STORE='stageEnglish_v1';
 let state=loadState();
-let activeModule=null, activeLesson=0, activeStep=0, activeGlobal=null, activeView='home', quizChoice=null;
+let activeModule=null, activeLesson=0, activeStep=0, activeGlobal=null, activeView='home', quizChoice=null, activeU1Task=0;
 const view=document.getElementById('view');
 const moduleNav=document.getElementById('moduleNav');
 function loadState(){try{return JSON.parse(localStorage.getItem(STORE))||{done:[],xp:0,answers:{},drafts:{},reflections:{},globals:[],visited:[]}}catch(e){return{done:[],xp:0,answers:{},drafts:{},reflections:{},globals:[],visited:[]}}}
@@ -365,7 +365,7 @@ function renderHome(){
  '<div class="source-note">Методическая основа: Insights 2nd Edition Pre-Intermediate (10 Units, 5 Global Skills). Контент Stage English создан специально для профессиональной подготовки студентов направления «Сценическая деятельность»; материалы учебника Oxford не воспроизводятся.</div>';
 }
 function openModule(id,lesson=0,step=0){
- activeModule=MODULES.find(m=>m.id===id)||MODULES[0];activeLesson=Math.max(0,Math.min(activeModule.lessons.length-1,lesson));activeStep=Math.max(0,Math.min(5,step));activeView='module';activeGlobal=null;
+ activeU1Task=0;activeModule=MODULES.find(m=>m.id===id)||MODULES[0];activeLesson=Math.max(0,Math.min(activeModule.lessons.length-1,lesson));activeStep=Math.max(0,Math.min(5,step));activeView='module';activeGlobal=null;
  if(!state.visited.includes(id)){state.visited.push(id);save()}
  setActiveNav('open-module',id);renderModule();
 }
@@ -389,11 +389,14 @@ function renderBrief(m,l){
 }
 function renderExplore(m,l){
  const seq=m.id==='u1'?(U1_TASK_SEQUENCES[l.title.split(' · ')[0]]||U1_TASK_SEQUENCES['Review 1']):null;
- const tasks=seq?'<div class="exercise-sequence">'+seq.map((t,i)=>'<article class="exercise-card"><span class="exercise-number">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div></article>').join('')+'</div>':'';
+ const current=seq?seq[Math.min(activeU1Task,seq.length-1)]:null;
+ const nav=seq?'<div class="exercise-nav"><button class="btn secondary" data-action="u1-task" data-index="'+Math.max(0,activeU1Task-1)+'" '+(activeU1Task===0?'disabled':'')+'>← PREVIOUS TASK</button><span>EXERCISE '+(activeU1Task+1)+' / '+seq.length+'</span><button class="btn" data-action="u1-task" data-index="'+Math.min(seq.length-1,activeU1Task+1)+'" '+(activeU1Task===seq.length-1?'disabled':'')+'>NEXT TASK →</button></div>':'';
+ const task=seq?'<article class="exercise-screen"><div class="exercise-number">'+String(activeU1Task+1).padStart(2,'0')+'</div><div><div class="eyebrow">TEXTBOOK EXERCISE</div><h3>'+esc(current[0])+'</h3><p>'+esc(current[1])+'</p></div></article>':'';
  const tracks=l.audioTracks||(l.audio?[l.audio]:[]);
  const audio=tracks.length?tracks.map(track=>'<div class="audio-track"><label>'+esc(track.replace('track-','Track ').replace('reading-text-','Reading text ').replaceAll('-','.'))+'</label><audio controls preload="none"><source src="assets/audio/unit-1/'+track+'.mp3" type="audio/mpeg"></audio></div>').join(''):'<div class="audio-pending">Для этого урока отдельная дорожка не указана.</div>';
- return '<div class="eyebrow">EXPLORE · READ & THINK</div><h2>'+esc(l.title)+': Explore the situation</h2><p class="lead">Прочитай материал урока. Сначала пойми общий смысл, затем найди детали, которые нужны для выполнения заданий.</p>'+
- '<div class="content-card"><h3>'+(m.id==='u1'?'INSIGHT STUDENT’S BOOK · TASK SEQUENCE':'COMPANY NOTICE / PROFESSIONAL TEXT')+'</h3><p>'+esc(l.input)+'</p></div>'+tasks+
+ return '<div class="eyebrow">EXPLORE · READ & THINK</div><h2>'+esc(l.title)+': Explore the situation</h2><p class="lead">Каждое упражнение Insight открывается отдельно. Выполни задание, затем перейди к следующему.</p>'+
+ (seq?nav:'')+task+
+ '<div class="content-card"><h3>'+(m.id==='u1'?'INSIGHT STUDENT’S BOOK · SOURCE':'PROFESSIONAL CONTEXT')+'</h3><p>'+esc(l.input)+'</p></div>'+
  '<div class="strategy"><b>Reading / listening strategy:</b> '+esc(m.strategy)+'</div>'+
  '<div class="listening-panel"><div class="eyebrow">INSIGHT AUDIO · UNIT 1</div><p>'+esc(l.audioLabel||'Для этого урока отдельная запись не указана.')+'</p>'+audio+'<div class="audio-pending">Если запись не воспроизводится, оригинальный MP3 ещё не импортирован в assets/audio/unit-1/. Текстовые задания доступны независимо от аудиофайлов.</div></div>'+
  '<div class="content-card"><h3>THINK & RESPOND</h3><p>'+esc(l.prompt)+'</p></div>'+
@@ -482,7 +485,8 @@ function action(e){
  const a=b.dataset.action;
  if(a==='home')renderHome();
  else if(a==='open-module')openModule(b.dataset.id);
- else if(a==='lesson'){activeLesson=Number(b.dataset.index);activeStep=0;renderModule()}
+ else if(a==='lesson'){activeLesson=Number(b.dataset.index);activeStep=0;activeU1Task=0;renderModule()}
+ else if(a==='u1-task'){activeU1Task=Number(b.dataset.index);renderModule()}
  else if(a==='step')nextStep(Number(b.dataset.delta));
  else if(a==='back-module')renderHome();
  else if(a==='finish-lesson')finishLesson();
