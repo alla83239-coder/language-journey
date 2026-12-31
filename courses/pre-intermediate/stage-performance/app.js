@@ -443,6 +443,38 @@ const U1_INTERACTIVE = {
   ['Choose the correct article: I saw ___ interesting show.','a','an','the',1,'Use an before a vowel sound.']
  ]
 };
+const U1_INTERACTIVE = {
+ '1A':[
+  {q:'Which sentence uses an adjective + preposition correctly?',o:['I am interested on climate action.','I am interested in climate action.','I am interested at climate action.'],a:1,why:'The correct pattern is interested in.'},
+  {q:'Choose the correct compound noun.',o:['shopping list','list shopping','shoppinging list'],a:0,why:'Shopping list is a noun + noun compound.'},
+  {q:'Which action is a realistic way to reduce waste?',o:['Use a reusable bottle.','Leave lights on all day.','Throw recyclable paper away.'],a:0,why:'A reusable bottle reduces single-use plastic.'}
+ ],
+ '1B':[
+  {q:'Dean usually ___ with the local team.',o:['work','works','is work'],a:1,why:'Present Simple: third-person singular takes -s.'},
+  {q:'This week he ___ on a new project.',o:['works','is working','work'],a:1,why:'Present Continuous describes a temporary activity around now.'},
+  {q:'Choose the correct question.',o:['What does Dean do every morning?','What Dean does every morning?','What is Dean do every morning?'],a:0,why:'Present Simple questions use does + subject + base verb.'}
+ ],
+ '1C':[
+  {q:'Choose the correct collocation.',o:['do a difference','make a difference','make the housework'],a:1,why:'The collocation is make a difference.'},
+  {q:'Which phrase asks for personal information politely?',o:['Where you are from?','Where are you from?','Where from you are?'],a:1,why:'Use question word + be + subject.'},
+  {q:'Complete: I usually ___ the housework at weekends.',o:['make','do','doing'],a:1,why:'The correct collocation is do the housework.'}
+ ],
+ '1D':[
+  {q:'Choose the correct article: ___ city is famous for its diversity.',o:['A','The','— (no article)'],a:1,why:'The specific city in the context takes the.'},
+  {q:'Complete the phrasal verb: How do you ___ around New York?',o:['get','make','do'],a:0,why:'Get around means travel from place to place.'},
+  {q:'Choose the correct sentence.',o:['She lives in the New York.','She lives in New York.','She lives at New York.'],a:1,why:'Most city names take no article; use in with a city.'}
+ ],
+ '1E':[
+  {q:'Which opening is suitable for an informal email to a friend?',o:['Dear Sir or Madam,','Hi Alex,','To whom it may concern,'],a:1,why:'Hi + first name is an informal greeting.'},
+  {q:'What should the first paragraph usually do?',o:['Explain why you are writing.','List unrelated facts.','Repeat the closing phrase.'],a:0,why:'An opening paragraph establishes the reason for writing.'},
+  {q:'Which closing is informal?',o:['Yours faithfully,','Best wishes,','Respectfully submitted,'],a:1,why:'Best wishes is a suitable informal closing.'}
+ ],
+ 'Review 1':[
+  {q:'Choose the correct form: She usually ___ to rehearsals by bus.',o:['go','goes','is going'],a:1,why:'Present Simple describes a routine; she takes -s.'},
+  {q:'Choose the correct collocation.',o:['make homework','do homework','do a decision'],a:1,why:'The correct collocation is do homework.'},
+  {q:'Complete: I saw ___ interesting documentary yesterday.',o:['a','an','the'],a:1,why:'Use an before a vowel sound.'}
+ ]
+};
 function renderExplore(m,l){
  const seq=m.id==='u1'?(U1_TASK_SEQUENCES[l.title.split(' · ')[0]]||U1_TASK_SEQUENCES['Review 1']):null;
  const current=seq?seq[Math.min(activeU1Task,seq.length-1)]:null;
@@ -451,8 +483,11 @@ function renderExplore(m,l){
  const tracks=l.audioTracks||(l.audio?[l.audio]:[]);
  const audio=tracks.length?tracks.map(track=>'<div class="audio-track"><label>'+esc(track.replace('wb-reading-text-unit-1','Workbook · Reading Text Unit 1').replace('wb-track-1-01','Workbook · Track 1.01').replace('track-','Student’s Book · Track ').replace('reading-text-','Student’s Book · Reading Text ').replaceAll('-','.'))+'</label><audio controls preload="metadata"><source src="assets/audio/unit-1/'+track+'.mp3" type="audio/mpeg"></audio></div>').join(''):'';
  const taskPrompt=seq?'Выполни задание прямо здесь. Запиши ответы, аргументы или готовый текст; для заданий на аудирование сначала прослушай запись, когда файл будет доступен.':'';
+ const interactive=m.id==='u1'?(U1_INTERACTIVE[l.title.split(' · ')[0]]||U1_INTERACTIVE['Review 1']):[];
+ const exercise=interactive.length?'<div class="content-card interactive-check"><div class="eyebrow">PRACTISE & CHECK · '+esc(l.title.split(' · ')[0])+'</div><h3>Проверь понимание</h3>'+interactive.map((q,i)=>'<fieldset class="check-question"><legend>'+(i+1)+'. '+esc(q.q)+'</legend>'+q.o.map((o,j)=>'<label class="option"><input type="radio" name="u1q'+i+'" value="'+j+'"><span>'+esc(o)+'</span></label>').join('')+'<div class="quiz-feedback" id="u1feedback'+i+'"></div></fieldset>').join('')+'<button type="button" class="btn" data-action="check-explore">ПРОВЕРИТЬ ОТВЕТЫ</button><div id="exploreScore" class="quiz-feedback"></div></div>':'';
+
  return '<div class="eyebrow">EXPLORE · READ & THINK</div><h2>'+esc(l.title)+': Explore the situation</h2><p class="lead">'+(seq?'Полная рабочая последовательность Unit 1. Выполняй задания по порядку и сохраняй собственные ответы в поле ниже.':'')+'</p>'+
- (seq?nav:'')+task+
+ (seq?nav:'')+task+exercise+
  (seq?'':'<div class="content-card"><h3>PROFESSIONAL CONTEXT</h3><p>'+esc(l.input)+'</p></div>')+
  (seq?'':'<div class="strategy"><b>Reading / listening strategy:</b> '+esc(m.strategy)+'</div>')+
  (tracks.length?'<div class="listening-panel"><div class="eyebrow">INSIGHT AUDIO · UNIT 1</div><p>'+esc(l.audioLabel||'Original course audio')+'</p>'+audio+'<div class="audio-pending">Оригинальные аудиофайлы будут доступны после загрузки MP3 в папку курса.</div></div>':'')+
@@ -551,6 +586,12 @@ function action(e){
  else if(a==='back-module')renderHome();
  else if(a==='finish-lesson')finishLesson();
  else if(a==='check-quiz')checkQuiz();
+ else if(a==='check-explore'){
+  const m=activeModule,code=m.lessons[activeLesson].title.split(' · ')[0],qs=U1_INTERACTIVE[code]||U1_INTERACTIVE['Review 1'];let score=0,answered=0;
+  qs.forEach((q,i)=>{const sel=document.querySelector('input[name="u1q'+i+'"]:checked'),f=document.getElementById('u1feedback'+i);if(!sel){f.innerHTML='<span class="bad">Выбери ответ.</span>';return}answered++;if(Number(sel.value)===q.a){score++;f.innerHTML='<span class="good">✓ '+esc(q.why)+'</span>'}else f.innerHTML='<span class="bad">Не совсем. '+esc(q.why)+'</span>'}});
+  document.getElementById('exploreScore').innerHTML=answered===qs.length?'<b>Результат: '+score+' / '+qs.length+'</b>':'Ответь на все вопросы: '+answered+' / '+qs.length;
+  if(answered===qs.length&&score===qs.length){const award='u1check_'+key(m.id,activeLesson);if(!state.done.includes(award)){state.done.push(award);state.xp+=5;save()}}
+ }
  else if(a==='check-u1'){const sel=document.querySelector('input[name="u1live"]:checked'),f=document.getElementById('u1LiveFeedback');if(!sel){f.innerHTML='<span class="bad">Выбери вариант ответа.</span>'}else if(Number(sel.value)===Number(b.dataset.answer)){f.innerHTML='<span class="good">✓ Верно. '+esc(b.dataset.why)+' </span>'}else{f.innerHTML='<span class="bad">Пока неверно. Перечитай вопрос и попробуй ещё раз.</span>'}}
  else if(a==='listen-lesson'){const audio=document.getElementById('insightAudio');if(audio)audio.play().catch(()=>toast('Аудиофайл пока не загружен в assets/audio/unit-1/.'));else toast('Оригинальная запись Insight будет доступна после импорта аудиоархива.')}
  else if(a==='check-listening'){const q=LISTENING_CHECKS[activeModule.id],sel=document.querySelector('input[name="listenChoice"]:checked'),f=document.getElementById('listenFeedback');if(!sel){f.innerHTML='<span class="bad">Listen and choose an answer first.</span>'}else if(Number(sel.value)===q.a){f.innerHTML='<span class="good">Correct. '+esc(q.why)+'</span>';const award='listen_'+key(activeModule.id,activeLesson);if(!state.done.includes(award)){state.done.push(award);state.xp+=4;save()}}else{f.innerHTML='<span class="bad">Not quite. Listen again and focus on the key information.</span>'}}
