@@ -541,4 +541,14 @@ function action(e){
  else if(a==='continue')continueLearning();
 }
 document.addEventListener('click',action);
-renderNav();renderHome();updateStats();
+renderNav();
+const courseParams=new URLSearchParams(window.location.search);
+const requestedModule=courseParams.get('module');
+if(requestedModule){
+ const requestedLesson=Number(courseParams.get('lesson')||0);
+ const requestedStep=Number(courseParams.get('step')||0);
+ openModule(requestedModule,requestedLesson,requestedStep);
+}else{
+ renderHome();
+}
+updateStats();
