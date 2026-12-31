@@ -101,3 +101,27 @@ audio{width:100%;margin:8px 0;accent-color:#b7833d}
 @media(max-width:760px){.hero{background-position:62% center}.module-header{background-position:62% center}}
 
 .exercise-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:10px 12px;border:1px solid #d5e0dc;border-radius:12px;background:#f7faf6}.exercise-nav span{font-size:8px;letter-spacing:.12em;font-weight:800;color:#80551f;white-space:nowrap}.exercise-screen{display:flex;gap:14px;align-items:flex-start;padding:20px;margin:12px 0 16px;border:1px solid #d6e2db;border-radius:14px;background:linear-gradient(120deg,#f5f8f2,#fffaf0)}.exercise-screen h3{margin:0 0 8px;color:#29474a;font:400 22px Georgia,serif}.exercise-screen p{margin:0;color:#586d70;font-size:11px;line-height:1.8}.exercise-screen .exercise-number{width:42px;height:42px;font-size:12px}.audio-track{padding:8px 0;border-bottom:1px solid #dce5df}.audio-track:last-of-type{border-bottom:0}.audio-track label{display:block;color:#80551f;font-size:9px;font-weight:800;margin-bottom:4px}
+
+
+/* UNIT 1 VISUAL REFRESH · warm editorial ivory, ink and muted teal */
+:root{--bg:#edf0eb;--panel:#fffdf8;--panel2:#f3f0e8;--paper:#202d31;--muted:#526268;--muted2:#68777a;--line:#d7dfd9;--gold:#a87535;--gold2:#704b1e;--red:#a9574b;--red2:#bd6d5e;--cream:#fffaf0;--green:#36775e;--shadow:0 18px 48px #182f3218}
+body{background:linear-gradient(90deg,rgba(244,246,241,.94),rgba(239,243,238,.86)),url("https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=2200&q=85") center/cover fixed no-repeat;color:#202d31}
+.topbar{background:rgba(255,253,248,.96)}
+.sidebar{background:linear-gradient(180deg,rgba(255,253,248,.98),rgba(238,243,237,.97))}
+.hero{background:linear-gradient(105deg,rgba(255,250,240,.94),rgba(239,232,218,.88)),url("https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1800&q=85") center 48%/cover no-repeat;color:#202d31}
+.hero h1,.hero h1 em{color:#202d31}.hero p{color:#435257}.hero .hero-tag{color:#795421}
+.module-header{background:linear-gradient(105deg,rgba(255,250,240,.95),rgba(235,240,233,.88)),url("https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1800&q=85") center 46%/cover no-repeat;color:#202d31}
+.module-header h1,.module-header p{color:#202d31}.module-header p{opacity:1}.module-header .source-line{color:#795421}
+.lead,.content-card p,.strategy,.strategy b,.role-card p,.goal-item,.option,.listening-panel>p,.listening-question>b,.exercise-screen p,.exercise-card p{color:#35464a}
+.lesson-body h2,.section-heading h2,.content-card h3,.exercise-screen h3,.exercise-card h3{color:#20383b}
+.stat-value{color:#80551f}.stat-label,.section-heading p{color:#58696c}
+.lesson-tile small,.lesson-tile .lesson-state{color:#5d6b6d}
+.vocab-item b,.phrase,.field-label,.eyebrow,.lesson-top .phase{color:#704b1e}
+.model{color:#293b3d}.model b{color:#704b1e}
+.student-input{color:#202d31;background:#fffefa;border-color:#cbd7d1}
+.student-input::placeholder{color:#718083}
+.quiz h3,.role-card h3,.decision-option,.decision-feedback{color:#263a3e}
+.footer{color:#58696c}
+.note{color:#34484b;background:#fffaf0;border-color:#a87535}
+.audio-pending{color:#4b5c5e;background:#fffdf8}
+@media(max-width:760px){body{background-attachment:scroll}.hero,.module-header{background-position:62% center}}
