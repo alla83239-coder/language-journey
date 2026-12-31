@@ -544,7 +544,7 @@ function openPortfolio(){
 function continueLearning(){const next=MODULES.find(m=>m.lessons.some((l,i)=>!isDone(m.id,i)))||MODULES[0];const ix=next.lessons.findIndex((l,i)=>!isDone(next.id,i));openModule(next.id,Math.max(0,ix),0)}
 function printPage(){window.print()}
 function action(e){
- const target=e.target instanceof Element?e.target:e.target.parentElement;const b=target&&target.closest('[data-action]');if(!b)return;
+ const path=typeof e.composedPath==='function'?e.composedPath():[e.target];const b=path.find(node=>node instanceof HTMLElement&&node.matches&&node.matches('[data-action]'));if(!b)return;e.preventDefault();
  const a=b.dataset.action;
  if(a==='home')renderHome();
  else if(a==='open-module')openModule(b.dataset.id);
