@@ -415,50 +415,19 @@ function renderExplore(m,l){
  const seq=m.id==='u1'?(U1_TASK_SEQUENCES[l.title.split(' · ')[0]]||U1_TASK_SEQUENCES['Review 1']):null;
  const current=seq?seq[Math.min(activeU1Task,seq.length-1)]:null;
  const nav=seq?'<div class="exercise-nav"><button class="btn secondary" data-action="u1-task" data-index="'+Math.max(0,activeU1Task-1)+'" '+(activeU1Task===0?'disabled':'')+'>← PREVIOUS TASK</button><span>EXERCISE '+(activeU1Task+1)+' / '+seq.length+'</span><button class="btn" data-action="u1-task" data-index="'+Math.min(seq.length-1,activeU1Task+1)+'" '+(activeU1Task===seq.length-1?'disabled':'')+'>NEXT TASK →</button></div>':'';
- const task=seq?'<article class="exercise-screen"><div class="exercise-number">'+String(activeU1Task+1).padStart(2,'0')+'</div><div><div class="eyebrow">TEXTBOOK EXERCISE</div><h3>'+esc(current[0])+'</h3><p>'+esc(current[1])+'</p></div></article>':'';
+ const task=seq?'<article class="exercise-screen"><div class="exercise-number">'+String(activeU1Task+1).padStart(2,'0')+'</div><div><div class="eyebrow">INSIGHT UNIT 1 · '+esc(l.title.split(' · ')[0])+'</div><h3>'+esc(current[0])+'</h3><p>'+esc(current[1])+'</p></div></article>':'';
  const tracks=l.audioTracks||(l.audio?[l.audio]:[]);
- const audio=tracks.length?tracks.map(track=>'<div class="audio-track"><label>'+esc(track.replace('wb-reading-text-unit-1','Workbook · Reading Text Unit 1').replace('wb-track-1-01','Workbook · Track 1.01').replace('track-','Student’s Book · Track ').replace('reading-text-','Student’s Book · Reading Text ').replaceAll('-','.'))+'</label><audio controls preload="metadata"><source src="assets/audio/unit-1/'+track+'.mp3" type="audio/mpeg"><a href="assets/audio/unit-1/'+track+'.mp3">Открыть аудиозапись</a></audio></div>').join(''):'<div class="audio-pending">Для этого урока отдельная дорожка не указана.</div>';
- return '<div class="eyebrow">EXPLORE · READ & THINK</div><h2>'+esc(l.title)+': Explore the situation</h2><p class="lead">Каждое упражнение Insight открывается отдельно. Выполни задание, затем перейди к следующему.</p>'+
+ const audio=tracks.length?tracks.map(track=>'<div class="audio-track"><label>'+esc(track.replace('wb-reading-text-unit-1','Workbook · Reading Text Unit 1').replace('wb-track-1-01','Workbook · Track 1.01').replace('track-','Student’s Book · Track ').replace('reading-text-','Student’s Book · Reading Text ').replaceAll('-','.'))+'</label><audio controls preload="metadata"><source src="assets/audio/unit-1/'+track+'.mp3" type="audio/mpeg"></audio></div>').join(''):'';
+ const taskPrompt=seq?'Выполни задание прямо здесь. Запиши ответы, аргументы или готовый текст; для заданий на аудирование сначала прослушай запись, когда файл будет доступен.':'';
+ return '<div class="eyebrow">EXPLORE · READ & THINK</div><h2>'+esc(l.title)+': Explore the situation</h2><p class="lead">'+(seq?'Полная рабочая последовательность Unit 1. Выполняй задания по порядку и сохраняй собственные ответы в поле ниже.':'')+'</p>'+
  (seq?nav:'')+task+
- '<div class="content-card"><h3>'+(m.id==='u1'?'INSIGHT STUDENT’S BOOK · SOURCE':'PROFESSIONAL CONTEXT')+'</h3><p>'+esc(l.input)+'</p></div>'+
- '<div class="strategy"><b>Reading / listening strategy:</b> '+esc(m.strategy)+'</div>'+
- '<div class="listening-panel"><div class="eyebrow">INSIGHT AUDIO · UNIT 1</div><p>'+esc(l.audioLabel||'Для этого урока отдельная запись не указана.')+'</p>'+audio+'<div class="audio-pending">Аудиоплееры подключены к отдельным файлам Unit 1. Если дорожка не запускается, проверь наличие MP3 в папке assets/audio/unit-1/; названия и порядок дорожек соответствуют комплекту Insight.</div></div>'+
- '<div class="content-card"><h3>THINK & RESPOND</h3><p>'+esc(l.prompt)+'</p></div>'+
- '<label class="field-label">MY IDEAS · NOTES</label><textarea class="student-input" data-draft="explore" placeholder="Запиши ключевые идеи, новые слова или ответ на вопрос…">'+esc(getDraft(m,l,'explore'))+'</textarea>'+
- '<div class="button-row"><button class="btn secondary" data-action="speak" data-text="'+esc(l.input).replace(/"/g,'&quot;')+'">▶ READ TEXT ALOUD</button></div>';
+ (seq?'':'<div class="content-card"><h3>PROFESSIONAL CONTEXT</h3><p>'+esc(l.input)+'</p></div>')+
+ (seq?'':'<div class="strategy"><b>Reading / listening strategy:</b> '+esc(m.strategy)+'</div>')+
+ (tracks.length?'<div class="listening-panel"><div class="eyebrow">INSIGHT AUDIO · UNIT 1</div><p>'+esc(l.audioLabel||'Original course audio')+'</p>'+audio+'<div class="audio-pending">Оригинальные аудиофайлы будут доступны после загрузки MP3 в папку курса.</div></div>':'')+
+ (seq?'<div class="content-card"><h3>YOUR TASK</h3><p>'+esc(taskPrompt)+'</p><p><b>Check your work:</b> проверь полноту ответа, точность языка и соответствие заданию. В парной работе сравни ответ с партнёром и объясни свой выбор.</p></div>':'<div class="content-card"><h3>THINK & RESPOND</h3><p>'+esc(l.prompt)+'</p></div>')+
+ '<label class="field-label">'+(seq?'YOUR ANSWER · NOTES & WRITTEN WORK':'MY IDEAS · NOTES')+'</label><textarea class="student-input" data-draft="explore" placeholder="'+(seq?'Запиши ответы на вопросы, примеры, аргументы или полный текст задания…':'Запиши ключевые идеи, новые слова или ответ на вопрос…')+'">'+esc(getDraft(m,l,'explore'))+'</textarea>'+
+ '<div class="button-row"><button class="btn secondary" data-action="speak" data-text="'+esc(seq?current[1]:l.input).replace(/"/g,'&quot;')+'">▶ '+(seq?'READ INSTRUCTION ALOUD':'READ TEXT ALOUD')+'</button></div>';
 }
-const U1_LANGUAGE_PRACTICE = {
- '1A':[
-  ['Adjectives + prepositions','Complete the patterns: interested ___; keen ___; ashamed ___; anxious ___; proud ___; fed up ___; afraid ___; excited ___. Then write four true sentences about your feelings.','in · on · of · about · of · with · of · about'],
-  ['Compound nouns','Build and explain ten compound nouns from the Student’s Book word bank. Then write six sentences using the compounds.','Examples: computer program, parking ticket, credit card, shopping bag, concert ticket, birthday card, key ring, car park, game centre, keyboard keys.'],
-  ['Scanning','Without rereading the whole article, scan for the seven details in SB 1A exercise 3. Underline the key word in each question before searching.','Use names, dates, numbers and places as scanning anchors.']
- ],
- '1B':[
-  ['Present Simple or Present Continuous?','Complete: Dean usually ___ (start) work at 7.00. At the moment he ___ (talk) to us. This week the volunteers ___ (lay) water pipes. Explain each choice.','starts · is talking · are laying'],
-  ['Question formation','Make questions: What / Dean / do / at the moment? Do / he / always / work / in the mornings? What / volunteers / do / this weekend?','What is Dean doing at the moment? Does he always work in the mornings? What are the volunteers doing this weekend?'],
-  ['Voluntourism · tense choice','Complete the Workbook-style practice: Many young people ___ (travel) abroad every year. Right now hundreds of volunteers ___ (work) in South America. Matt ___ (teach) English at the moment.','travel · are working · is teaching']
- ],
- '1C':[
-  ['Make or do?','Choose the correct verb: ___ a choice; ___ a difference; ___ a meal; ___ the housework; ___ your best; ___ a mistake; ___ friends; ___ a phone call.','make a choice; make a difference; make a meal; do the housework; do your best; make a mistake; make friends; make a phone call'],
-  ['Personal questions','Complete the useful phrases from SB 1C: How do you ___? Where ___ you from? What’s it ___ there? What do you think ___? What do you do ___?','know; are; like; of; for a living'],
-  ['Dialogue practice','Role-play a first conversation with a visitor. Ask about name, origin, current city, work/studies and interests. Respond naturally; do not turn it into an interview.','Use follow-up questions and responses such as “Really?”, “Me too!” and “Actually, …”.']
- ],
- '1D':[
-  ['Phrasal verbs with get','Find the phrasal verbs with get in the Unit 1D reading. Match each to its meaning in context, then write one travel-related example for each.','Use the exact expressions and meanings from the Student’s Book text; check the context rather than translating get on its own.'],
-  ['Articles · a/an, the or zero','Choose: ___ train in New York; ___ people from many countries; ___ city’s communities; travel by ___ train. Explain the reference and general/specific meaning.','the train; people; the city’s communities; train'],
-  ['Article editing','Edit a short paragraph about a multicultural city. Mark every noun phrase and justify the article choice: first mention, specific reference, general plural/uncountable or fixed expression.','Check each noun phrase separately; do not add the to general plural or uncountable nouns.']
- ],
- '1E':[
-  ['Informal email register','Rewrite formal phrases for a friend: “I am writing to inform you”; “I would be pleased if you replied”; “Yours sincerely”.','“Just wanted to tell you…”; “Write back soon!”; “Love,” / “Best,”'],
-  ['Similarities and differences','Use: a lot in common, nothing in common, similar to, unlike, in contrast, neither. Write six sentences about your family’s interests.','Check the grammatical pattern after each expression.'],
-  ['Email organisation','Plan four paragraphs: opening and reason for writing; main information; details/questions for the reader; friendly closing. Check short forms and an informal tone.','Use the SB model “Changing Places” as the structural reference, not as text to copy.']
- ],
- 'Review 1':[
-  ['Vocabulary retrieval','Without looking at notes, write eight adjective + preposition combinations and ten compound nouns from Unit 1. Check and correct them.','Compare with SB 1A and Workbook Unit 1 vocabulary pages.'],
-  ['Tense contrast','Write three Present Simple sentences about routines/facts and three Present Continuous sentences about current activities or future arrangements.','Explain the time reference in each sentence.'],
-  ['Articles','Write a short paragraph about your city. Use a/an, the and zero article. Underline each noun phrase and justify the choice.','Check against Unit 1D Grammar Insight and Workbook article practice.']
- ]
-};
 function renderLanguage(m,l){
  const q=m.quiz[activeLesson%m.quiz.length];
  const practice=m.id==='u1'?(U1_LANGUAGE_PRACTICE[l.title.split(' · ')[0]]||U1_LANGUAGE_PRACTICE['Review 1']):[];
