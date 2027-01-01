@@ -412,12 +412,36 @@ function renderBrief(m,l){
  '<div class="strategy"><b>Success criteria:</b> the message is clear; the task is complete; the language target is used accurately; the tone is appropriate for a professional situation.</div>';
 }
 const U1_LANGUAGE_PRACTICE = {
- '1A':{title:'Adjectives + prepositions and compound nouns',model:'I am interested in environmental projects. We need a clear action plan.',items:[['Complete: worried ___ climate change.',['about','in','at'],0],['Choose the compound noun.',['activist environmental','environmental activist','environmentally activist'],1],['Complete: proud ___ the team.',['for','of','at'],1]]},
- '1B':{title:'Present Simple and Present Continuous',model:'She usually volunteers on Fridays, but this week she is helping at a festival.',items:[['He usually ___ with the team.',['work','works','is work'],1],['Today they ___ a new project.',['prepare','are preparing','prepares'],1],['Choose the correct question.',['Where does she work?','Where she works?','Where do she work?'],0]]},
- '1C':{title:'Make / do and personal questions',model:'We do our best and make a difference.',items:[['___ the housework',['make','do','take'],1],['___ a difference',['make','do','have'],0],['Choose the question.',['Where you are from?','Where are you from?','From where you?'],1]]},
- '1D':{title:'Phrasal verbs with get and articles',model:'How do you get around the city? New York is multicultural.',items:[['How do you ___ around?',['get','make','do'],0],['She lives in ___ New York.',['a','the','—'],2],['We visited ___ museum near the theatre.',['a','the','—'],0]]},
- '1E':{title:'Informal email structure',model:'Hi Alex, It was great to hear from you. Write back soon.',items:[['Choose an informal greeting.',['Dear Sir or Madam','Hi Alex','To whom it may concern'],1],['The opening paragraph should…',['explain why you write','list random facts','repeat the closing'],0],['Choose an informal closing.',['Yours faithfully','Best wishes','Respectfully submitted'],1]]},
- 'Review 1':{title:'Unit 1 language review',model:'She usually goes by bus, but today she is walking.',items:[['She usually ___ to rehearsals.',['go','goes','is going'],1],['___ homework',['make','do','take'],1],['I saw ___ interesting show.',['a','an','the'],1]]}
+ '1A':[
+  ['Adjectives + prepositions','Complete the patterns: interested in, worried about, proud of. Write three true sentences about environmental issues.','interested in · worried about · proud of.'],
+  ['Compound nouns','Build compound nouns from the lesson topic and use them in a short action plan.','Examples: environmental activist, shopping list, climate change.'],
+  ['Personal response','Describe one environmental change you would like to see in your community.','Use an adjective + preposition and at least one compound noun.']
+ ],
+ '1B':[
+  ['Present Simple','Describe Dean’s usual routine using the Present Simple.','Use the base verb; add -s/-es with he, she or it.'],
+  ['Present Continuous','Describe what someone is doing this week as a temporary activity.','am/is/are + verb-ing.'],
+  ['Volunteering vocabulary','Compare a regular routine with a temporary volunteering project.','Use time expressions such as usually, every week, today and this week.']
+ ],
+ '1C':[
+  ['Make / do collocations','Complete and use: ___ the housework; ___ a difference; ___ your best.','do the housework · make a difference · do your best.'],
+  ['Personal questions','Write five questions to ask someone you have just met.','Use question word + auxiliary/be + subject.'],
+  ['Couchsurfing dialogue','Write a short dialogue asking for and giving personal information.','Keep questions polite and answers relevant.']
+ ],
+ '1D':[
+  ['Phrasal verbs with get','Write sentences with get around, get on with and get back.','get around = travel from place to place; get on with = have a good relationship; get back = return.'],
+  ['Articles','Choose a/an, the or no article in sentences about cities and places.','Use no article with most city names; use a/an for a non-specific singular countable noun.'],
+  ['Multicultural city','Describe a multicultural city using at least two phrasal verbs or article examples.','Check whether the noun is specific, non-specific or a proper place name.']
+ ],
+ '1E':[
+  ['Informal email opening','Write an opening paragraph explaining why you are writing to a friend.','Use a greeting such as Hi Alex, and state your reason for writing.'],
+  ['Paragraph organisation','Plan an informal email with a clear opening, main points and closing.','Keep each paragraph focused on one purpose.'],
+  ['Closing and checking','Write a suitable closing and check the tone of your email.','Best wishes / Write back soon are suitable informal options.']
+ ],
+ 'Review 1':[
+  ['Present Simple / Continuous','Write one sentence about a routine and one about an activity happening around now.','Present Simple for routines; am/is/are + verb-ing for temporary/current activities.'],
+  ['Make / do and compound nouns','Write three correct collocations and two compound nouns from Unit 1.','Examples: do homework, make a difference, shopping list.'],
+  ['Articles and vocabulary','Write three sentences using a/an, the and no article where appropriate.','Check countability, specificity and proper place names.']
+ ]
 };
 const U1_INTERACTIVE = {
  '1A':[
