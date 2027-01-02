@@ -1,0 +1,54 @@
+{
+  "edition": "Physical Culture",
+  "specialty": "Физическая культура",
+  "unit_title": "Team Culture: Meet the Squad",
+  "lessons": [
+    {
+      "id": "1A",
+      "title": "The Team Profile",
+      "case": "A new student joins a college sports team. Read an original team profile and scan for names, roles, dates and training facts.",
+      "professional_lexis": "team spirit; training partner; team captain; proud of; interested in; worried about",
+      "deliverable": "Create a short team-member profile using adjective–preposition collocations and compound nouns.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1A"
+    },
+    {
+      "id": "1B",
+      "title": "A Training Day",
+      "case": "Compare a coach's weekly routine with what the team is doing today; discuss a community sports volunteering event.",
+      "professional_lexis": "training session; warm-up; match day; sports centre; volunteer coach",
+      "deliverable": "Write and present a routine/current-activity update using present simple and present continuous.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1B"
+    },
+    {
+      "id": "1C",
+      "title": "Getting to Know a Teammate",
+      "case": "Interview a new teammate about sport interests, experience and routines; respond with interest.",
+      "professional_lexis": "do exercise; do your best; make progress; make friends; make a plan",
+      "deliverable": "Perform a paired welcome interview with follow-up questions.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1C"
+    },
+    {
+      "id": "1D",
+      "title": "Sport Connects Communities",
+      "case": "Read an original text about an international community sports event; practise get-phrasal verbs and articles.",
+      "professional_lexis": "get together; get involved; get on with; sports hall; international team",
+      "deliverable": "Prepare a short event information card and explain how sport connects people.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1D"
+    },
+    {
+      "id": "1E",
+      "title": "An Email to the Team",
+      "case": "Write an informal email to a new teammate or event volunteer.",
+      "professional_lexis": "informal greeting; friendly questions; paragraphing; closing",
+      "deliverable": "Send-ready informal email introducing yourself and sharing practical team information.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1E"
+    }
+  ],
+  "status": "ORIGINAL ADAPTATION; mapped to shared CORE_UNIT_01; source publisher wording/media not reproduced.",
+  "mapping_rule": "Lesson IDs 1A–1E retain the shared Insight Unit 1 language objective. Professional texts, scenarios and outputs are newly authored."
+}
