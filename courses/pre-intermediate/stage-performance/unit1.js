@@ -118,12 +118,18 @@ document.querySelectorAll('.ex .hintbtn').forEach(btn=>btn.addEventListener('cli
 document.querySelectorAll('.ex .again').forEach(btn=>btn.addEventListener('click',()=>{const box=btn.closest('.ex');box.querySelectorAll('input.fill').forEach(x=>{x.value='';x.classList.remove('correct','incorrect')});box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','right','wrong'));const result=box.querySelector('.exercise-result');if(result)result.remove()}));
 document.querySelectorAll('.ex[data-type="match"]').forEach(box=>{
  let selected=null;
+ const columns=[...box.querySelectorAll('.matchwrap > .col')];
  box.querySelectorAll('.chip[data-p]').forEach(chip=>chip.addEventListener('click',()=>{
   if(chip.classList.contains('right'))return;
   if(!selected){selected=chip;chip.classList.add('sel');return}
   if(selected===chip){chip.classList.remove('sel');selected=null;return}
-  if(selected.dataset.p===chip.dataset.p){selected.classList.remove('sel');selected.classList.add('right');chip.classList.add('right');}
-  else{selected.classList.remove('sel');chip.classList.add('wrong');setTimeout(()=>chip.classList.remove('wrong'),650)}
+  const left=columns[0]?.contains(selected)?selected:chip;
+  const right=columns[1]?.contains(chip)?chip:selected;
+  if(columns.length<2||!columns[0].contains(left)||!columns[1].contains(right)){
+   selected.classList.remove('sel');selected=chip;chip.classList.add('sel');return;
+  }
+  if(left.dataset.p===right.dataset.p){left.classList.remove('sel');left.classList.add('right');right.classList.add('right');}
+  else{left.classList.remove('sel');right.classList.add('wrong');setTimeout(()=>right.classList.remove('wrong'),650)}
   selected=null;
  }));
 });
