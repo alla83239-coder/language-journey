@@ -1,0 +1,54 @@
+{
+  "edition": "Mechanical Engineering",
+  "specialty": "Машиностроение",
+  "unit_title": "Workshop Induction: Meet the Team",
+  "lessons": [
+    {
+      "id": "1A",
+      "title": "People in the Workshop",
+      "case": "Read an original workshop-team profile and scan for names, roles, dates and equipment-related facts.",
+      "professional_lexis": "responsible for; interested in; worried about; workshop supervisor; safety checklist; machine operator",
+      "deliverable": "Create a trainee profile using adjective–preposition collocations and compound nouns.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1A"
+    },
+    {
+      "id": "1B",
+      "title": "A Shift in the Workshop",
+      "case": "Compare standard shift routines with tasks taking place in the workshop now; discuss a community repair/reuse project.",
+      "professional_lexis": "production line; work shift; safety check; machine operator; repair project",
+      "deliverable": "Give a shift update using present simple and present continuous; describe planned arrangements.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1B"
+    },
+    {
+      "id": "1C",
+      "title": "Meeting a Colleague",
+      "case": "Interview a new colleague about their role, training and experience; show interest and ask follow-up questions.",
+      "professional_lexis": "do a safety check; do a task; make a measurement; make a plan; make progress",
+      "deliverable": "Perform a workplace introduction; use only safe, non-operational discussion scenarios.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1C"
+    },
+    {
+      "id": "1D",
+      "title": "Engineering Across Borders",
+      "case": "Read an original text about an international engineering team; practise get-phrasal verbs and articles.",
+      "professional_lexis": "get involved; get together; get on with; workshop team; production process",
+      "deliverable": "Prepare a short team/project information card. Any hazard must be reported to a responsible person; learners must not attempt repairs.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1D"
+    },
+    {
+      "id": "1E",
+      "title": "An Email to a New Colleague",
+      "case": "Write an informal email to a new colleague or project partner.",
+      "professional_lexis": "informal email; work routine; team role; paragraph organization",
+      "deliverable": "Write an informal welcome email with role and project information.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1E"
+    }
+  ],
+  "status": "ORIGINAL ADAPTATION; mapped to shared CORE_UNIT_01; source publisher wording/media not reproduced.",
+  "mapping_rule": "Lesson IDs 1A–1E retain the shared Insight Unit 1 language objective. Professional texts, scenarios and outputs are newly authored."
+}
