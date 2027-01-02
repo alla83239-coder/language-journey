@@ -1,0 +1,54 @@
+{
+  "edition": "Adaptive Physical Culture",
+  "specialty": "Адаптивная физическая культура",
+  "unit_title": "Participation by Design: Welcome to the Group",
+  "lessons": [
+    {
+      "id": "1A",
+      "title": "Every Participant, Every Voice",
+      "case": "Read an original inclusive activity-group profile and scan for roles, preferences and event information.",
+      "professional_lexis": "comfortable with; interested in; proud of; activity leader; access information; support team",
+      "deliverable": "Create a respectful participant-choice profile; do not request diagnoses or medical details.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1A"
+    },
+    {
+      "id": "1B",
+      "title": "An Inclusive Activity Day",
+      "case": "Describe regular activity sessions and what is happening at an inclusive community event now.",
+      "professional_lexis": "activity session; access route; quiet space; support option; volunteer assistant",
+      "deliverable": "Present a schedule update using present simple and present continuous; frame adaptations as options agreed with the participant.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1B"
+    },
+    {
+      "id": "1C",
+      "title": "A Welcoming Conversation",
+      "case": "Practise welcoming a participant and asking appropriate questions about activity preferences and practical participation choices.",
+      "professional_lexis": "make a choice; make progress; do an activity; do your best; ask permission; show interest",
+      "deliverable": "Role-play a consent-aware welcome conversation; avoid intrusive questions.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1C"
+    },
+    {
+      "id": "1D",
+      "title": "Inclusive Communities",
+      "case": "Read an original text about inclusive community recreation; practise get-phrasal verbs and articles.",
+      "professional_lexis": "get involved; get together; get around; accessible entrance; activity group",
+      "deliverable": "Create an inclusive event information card with clear, non-assumptive language.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1D"
+    },
+    {
+      "id": "1E",
+      "title": "A Welcome Email",
+      "case": "Write an informal email with clear event details, participation options and a contact route.",
+      "professional_lexis": "clear information; optional support; venue details; friendly tone",
+      "deliverable": "Write a welcoming email that supports autonomy, dignity and informed choice.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1E"
+    }
+  ],
+  "status": "ORIGINAL ADAPTATION; mapped to shared CORE_UNIT_01; source publisher wording/media not reproduced.",
+  "mapping_rule": "Lesson IDs 1A–1E retain the shared Insight Unit 1 language objective. Professional texts, scenarios and outputs are newly authored."
+}
