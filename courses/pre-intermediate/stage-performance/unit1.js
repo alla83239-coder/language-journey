@@ -73,7 +73,7 @@ bindVideoPicker('gsPicker','gsPlayer');
  const names={intro:'Старт',s1a:'1A · Чтение и лексика',s1b:'1B · Грамматика',listen:'Listening Lab',s1c:'1C · Лексика и речь',s1d:'1D · Культура и грамматика',s1e:'1E · Письмо',global1:'Global Skills',global:'Global Skills · расширение',watch:'Video',rev:'Review',extra:'Vocabulary extra'};
  function render(i){
   index=Math.max(0,Math.min(screens.length-1,i));
-  screens.forEach((el,n)=>el.hidden=n!==index);
+  screens.forEach((el,n)=>{el.classList.toggle('active',n===index);el.hidden=false;});
   const sec=screens[index]?.dataset.sec||'intro';
   links.forEach(a=>{a.classList.toggle('active',a.dataset.sec===sec);const dot=a.querySelector('.dot');if(dot)dot.classList.toggle('done',localStorage.getItem('stage-unit1-done:'+a.dataset.sec)==='1')});
   if(crumb)crumb.textContent=names[sec]||sec;
