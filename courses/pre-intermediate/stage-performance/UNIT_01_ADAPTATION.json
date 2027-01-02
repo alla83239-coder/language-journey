@@ -1,0 +1,54 @@
+{
+  "edition": "Stage Performance",
+  "specialty": "Сценическая деятельность",
+  "unit_title": "The Company: First Call",
+  "lessons": [
+    {
+      "id": "1A",
+      "title": "The Company Profile",
+      "case": "Read an original theatre-company profile and scan for names, roles and dates.",
+      "professional_lexis": "excited about; nervous about; proud of; stage manager; backstage team; costume designer",
+      "deliverable": "Create an ensemble profile using adjective–preposition collocations and compound nouns.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1A"
+    },
+    {
+      "id": "1B",
+      "title": "A Day in the Company",
+      "case": "Compare rehearsal routines with what the company is doing now and planned rehearsal arrangements.",
+      "professional_lexis": "rehearsal schedule; stage crew; dress rehearsal; company member",
+      "deliverable": "Give a rehearsal update using present simple and present continuous.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1B"
+    },
+    {
+      "id": "1C",
+      "title": "Meeting the Cast and Crew",
+      "case": "Interview a new company member and practise showing interest.",
+      "professional_lexis": "make a decision; make friends; do a warm-up; do your best",
+      "deliverable": "Perform a welcome conversation with follow-up questions.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1C"
+    },
+    {
+      "id": "1D",
+      "title": "Theatre Without Borders",
+      "case": "Read an original text about an international theatre project; practise get-phrasal verbs and articles.",
+      "professional_lexis": "get involved; get together; get on with; stage door; touring company",
+      "deliverable": "Create an international project information card.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1D"
+    },
+    {
+      "id": "1E",
+      "title": "An Email to the Company",
+      "case": "Write an informal email to a new cast or crew member.",
+      "professional_lexis": "informal email; friendly questions; paragraph organization",
+      "deliverable": "Write a welcome email with rehearsal and team information.",
+      "adaptation": "ORIGINAL ADAPTATION",
+      "core_reference": "1E"
+    }
+  ],
+  "status": "ORIGINAL ADAPTATION; mapped to shared CORE_UNIT_01; source publisher wording/media not reproduced.",
+  "mapping_rule": "Lesson IDs 1A–1E retain the shared Insight Unit 1 language objective. Professional texts, scenarios and outputs are newly authored."
+}
