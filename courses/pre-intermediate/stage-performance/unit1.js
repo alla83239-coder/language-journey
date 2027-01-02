@@ -62,3 +62,83 @@ function bindVideoPicker(pickerId, playerId){
 }
 bindVideoPicker('docPicker','docPlayer');
 bindVideoPicker('gsPicker','gsPlayer');
+
+/* Course navigation and progress */
+(()=>{
+ const screens=[...document.querySelectorAll('.screen')];
+ const links=[...document.querySelectorAll('.side nav a[data-sec]')];
+ const prev=document.getElementById('navprev'),next=document.getElementById('navnext');
+ const crumb=document.getElementById('crumb'),bar=document.querySelector('#pbar i'),num=document.getElementById('pnum');
+ let index=0;
+ const names={intro:'Старт',s1a:'1A · Чтение и лексика',s1b:'1B · Грамматика',listen:'Listening Lab',s1c:'1C · Лексика и речь',s1d:'1D · Культура и грамматика',s1e:'1E · Письмо',global1:'Global Skills',global:'Global Skills · расширение',watch:'Video',rev:'Review',extra:'Vocabulary extra'};
+ function render(i){
+  index=Math.max(0,Math.min(screens.length-1,i));
+  screens.forEach((el,n)=>el.hidden=n!==index);
+  const sec=screens[index]?.dataset.sec||'intro';
+  links.forEach(a=>{a.classList.toggle('active',a.dataset.sec===sec);const dot=a.querySelector('.dot');if(dot)dot.classList.toggle('done',localStorage.getItem('stage-unit1-done:'+a.dataset.sec)==='1')});
+  if(crumb)crumb.textContent=names[sec]||sec;
+  if(bar)bar.style.width=((index+1)/screens.length*100)+'%';
+  if(num)num.textContent=(index+1)+' из '+screens.length;
+  if(prev)prev.disabled=index===0;
+  if(next)next.textContent=index===screens.length-1?'В начало ↺':'Вперёд →';
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const n=screens.findIndex(x=>x.dataset.sec===a.dataset.sec);if(n>=0)render(n)}));
+ prev?.addEventListener('click',()=>render(index-1));
+ next?.addEventListener('click',()=>render(index===screens.length-1?0:index+1));
+ document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='ArrowRight')render(index+1);if(e.key==='ArrowLeft')render(index-1)});
+ window.markDone=(id)=>{localStorage.setItem('stage-unit1-done:'+id,'1');const sec=screens[index]?.dataset.sec;if(sec)localStorage.setItem('stage-unit1-done:'+sec,'1');render(index)};
+ render(0);
+})();
+
+/* Exercise interactions: MCQ, gap-fill, matching and word-order questions */
+document.querySelectorAll('.ex[data-type="mc"] .q .opt, .ex:not([data-type]) .q .opt').forEach(opt=>opt.addEventListener('click',()=>{
+ const q=opt.closest('.q');if(!q||q.classList.contains('locked'))return;
+ q.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));opt.classList.add('sel');
+}));
+document.querySelectorAll('.ex .check').forEach(btn=>btn.addEventListener('click',()=>{
+ const box=btn.closest('.ex');if(!box)return;
+ let score=0,total=0;
+ box.querySelectorAll('input.fill[data-a]').forEach(input=>{
+  total++;const accepted=(input.dataset.a||'').split('|').map(x=>x.trim().toLowerCase().replace(/[.!?]+$/,''));
+  const answer=input.value.trim().toLowerCase().replace(/[.!?]+$/,'');
+  const ok=accepted.includes(answer);input.classList.toggle('correct',ok);input.classList.toggle('incorrect',!ok);if(ok)score++;
+ });
+ box.querySelectorAll('.q[data-a]').forEach(q=>{
+  total++;const chosen=q.querySelector('.opt.sel');const correct=q.dataset.a.trim().toLowerCase();
+  const ok=!!chosen&&(chosen.dataset.k||'').trim().toLowerCase()===correct;
+  q.querySelectorAll('.opt').forEach(x=>{x.classList.remove('right','wrong');if((x.dataset.k||'').trim().toLowerCase()===correct)x.classList.add('right')});
+  if(chosen&&!ok)chosen.classList.add('wrong');if(ok)score++;
+ });
+ let result=box.querySelector('.exercise-result');if(!result){result=document.createElement('p');result.className='exercise-result feedback';btn.insertAdjacentElement('afterend',result)}
+ result.textContent=total?score+' / '+total+' correct': 'Выберите ответы или заполните пропуски.';result.className='exercise-result feedback '+(total&&score===total?'ok':'bad');
+ if(total&&score===total)window.markDone(box.id||('exercise-'+Math.random().toString(36).slice(2)));
+}));
+document.querySelectorAll('.ex .hintbtn').forEach(btn=>btn.addEventListener('click',()=>{const reveal=btn.parentElement.querySelector('.reveal');if(reveal)reveal.style.display=reveal.style.display==='block'?'none':'block'}));
+document.querySelectorAll('.ex .again').forEach(btn=>btn.addEventListener('click',()=>{const box=btn.closest('.ex');box.querySelectorAll('input.fill').forEach(x=>{x.value='';x.classList.remove('correct','incorrect')});box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','right','wrong'));const result=box.querySelector('.exercise-result');if(result)result.remove()}));
+document.querySelectorAll('.ex[data-type="match"]').forEach(box=>{
+ let selected=null;
+ box.querySelectorAll('.chip[data-p]').forEach(chip=>chip.addEventListener('click',()=>{
+  if(chip.classList.contains('right'))return;
+  if(!selected){selected=chip;chip.classList.add('sel');return}
+  if(selected===chip){chip.classList.remove('sel');selected=null;return}
+  if(selected.dataset.p===chip.dataset.p){selected.classList.remove('sel');selected.classList.add('right');chip.classList.add('right');}
+  else{selected.classList.remove('sel');chip.classList.add('wrong');setTimeout(()=>chip.classList.remove('wrong'),650)}
+  selected=null;
+ }));
+});
+document.querySelectorAll('.builditem').forEach(item=>{
+ const zone=item.querySelector('.answerzone'),pool=item.querySelector('.wordpool'),status=item.querySelector('.bstat');
+ pool?.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+  const token=document.createElement('button');token.type='button';token.className='chip chosen';token.textContent=chip.textContent;token.addEventListener('click',()=>token.remove());zone.append(token);
+ }));
+ item.querySelector('.bclear')?.addEventListener('click',()=>{zone.innerHTML='';if(status)status.textContent=''});
+ item.querySelector('.bcheck')?.addEventListener('click',()=>{
+  const answer=[...zone.querySelectorAll('.chosen')].map(x=>x.textContent.trim()).join(' ').toLowerCase().replace(/[?!.,]+$/,'');
+  const expected=(item.dataset.q||'').toLowerCase().replace(/[?!.,]+$/,'');
+  const alternatives=(item.dataset.alt||'').split('|').map(x=>x.trim().toLowerCase());
+  const ok=answer===expected||alternatives.includes(answer);
+  if(status){status.textContent=ok?'✓ Correct':'Проверь порядок слов';status.className='bstat '+(ok?'ok':'bad')}
+  if(ok)window.markDone('question-builder');
+ });
+});
