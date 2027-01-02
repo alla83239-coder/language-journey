@@ -1,0 +1,183 @@
+{
+  "unit": 1,
+  "level": "Pre-Intermediate (A2–B1)",
+  "source": "Insight 2nd Edition Pre-Intermediate, Student's Book Unit 1; companion Workbook and Teacher's Book",
+  "status": "CORE aims mapped from inspected Student's Book and first-pass Teacher's Book notes; exact Workbook exercise-level alignment remains to verify.",
+  "lessons": [
+    {
+      "id": "1A",
+      "pages": "SB 4–5",
+      "theme": "Climate Change Superstar",
+      "skills": [
+        "reading",
+        "scanning for specific information"
+      ],
+      "language": {
+        "vocabulary": [
+          "adjectives + prepositions of feelings",
+          "compound nouns"
+        ],
+        "grammar": []
+      },
+      "outcomes": [
+        "scan a text to locate names, dates and numbers",
+        "use adjective–preposition collocations as complete units",
+        "recognise and form compound nouns"
+      ],
+      "source_media": [
+        "Insight2e_Preint_SB_Reading_Text_1A.mp3"
+      ],
+      "provenance": "SOURCE REGISTER Unit 1; SB 1A; TB 1A"
+    },
+    {
+      "id": "1B",
+      "pages": "SB 6–7",
+      "theme": "A Day in the Life of a Volunteer",
+      "skills": [
+        "reading",
+        "listening"
+      ],
+      "language": {
+        "vocabulary": [
+          "volunteering",
+          "voluntourism"
+        ],
+        "grammar": [
+          "present simple",
+          "present continuous"
+        ]
+      },
+      "outcomes": [
+        "describe routines and facts with present simple",
+        "describe actions happening now or around now with present continuous",
+        "talk about future arrangements",
+        "distinguish the two present forms in context"
+      ],
+      "source_media": [
+        "Insight2e_Preint_SB_Track_1.1.mp3"
+      ],
+      "provenance": "SOURCE REGISTER Unit 1; SB 1B; TB 1B"
+    },
+    {
+      "id": "1C",
+      "pages": "SB 8–9",
+      "theme": "Couchsurfing",
+      "skills": [
+        "listening",
+        "speaking",
+        "social interaction"
+      ],
+      "language": {
+        "vocabulary": [
+          "make/do collocations"
+        ],
+        "functions": [
+          "asking for personal information",
+          "showing interest",
+          "asking follow-up questions"
+        ]
+      },
+      "outcomes": [
+        "listen for purpose and detail",
+        "choose make/do collocations appropriately",
+        "ask for personal information and show interest in a conversation"
+      ],
+      "source_media": [
+        "Insight2e_Preint_SB_Track_1.2.mp3",
+        "Insight2e_Preint_SB_Track_1.3.mp3",
+        "Insight2e_Preint_SB_Track_1.4.mp3",
+        "Insight2e_Preint_SB_Track_1.5.mp3"
+      ],
+      "provenance": "SOURCE REGISTER Unit 1; SB 1C; TB 1C"
+    },
+    {
+      "id": "1D",
+      "pages": "SB 10–11",
+      "theme": "The International Express",
+      "skills": [
+        "reading",
+        "viewing"
+      ],
+      "language": {
+        "vocabulary": [
+          "phrasal verbs with get"
+        ],
+        "grammar": [
+          "articles: a/an, the, zero article"
+        ]
+      },
+      "outcomes": [
+        "understand a text about multicultural New York",
+        "use selected get-phrasal verbs in context",
+        "select articles or zero article in context"
+      ],
+      "source_media": [
+        "Insight2e_Preint_SB_Reading_Text_1D.mp3",
+        "Insight2e_Preint_Documentary_Video_U1.mp4"
+      ],
+      "provenance": "SOURCE REGISTER Unit 1; SB 1D; TB 1D; documentary worksheet"
+    },
+    {
+      "id": "1E",
+      "pages": "SB 12–13",
+      "theme": "An Informal Email",
+      "skills": [
+        "writing"
+      ],
+      "language": {
+        "writing": [
+          "informal email",
+          "paragraph organization",
+          "planning, drafting and checking"
+        ]
+      },
+      "outcomes": [
+        "identify the organization and communicative purpose of an informal email",
+        "plan and write an informal email",
+        "check content and language before submission"
+      ],
+      "source_media": [
+        "Insight2e_Preint_Global_Skills1_Video.mp4"
+      ],
+      "provenance": "SOURCE REGISTER Unit 1; SB 1E; Global Skills resource association to verify against worksheet"
+    },
+    {
+      "id": "REVIEW",
+      "pages": "SB 14",
+      "theme": "Review 1",
+      "skills": [
+        "review",
+        "self-assessment"
+      ],
+      "language": {
+        "review": [
+          "Unit 1 vocabulary",
+          "Unit 1 grammar"
+        ]
+      },
+      "outcomes": [
+        "consolidate Unit 1 language",
+        "identify strengths and areas for further practice"
+      ],
+      "provenance": "SOURCE REGISTER Unit 1; SB Review 1"
+    },
+    {
+      "id": "VOCAB-EXTRA",
+      "pages": "SB 15",
+      "theme": "Routines and free-time activities",
+      "skills": [
+        "vocabulary extension"
+      ],
+      "language": {
+        "vocabulary": [
+          "routines",
+          "free-time activities"
+        ]
+      },
+      "outcomes": [
+        "extend vocabulary for everyday routines and leisure"
+      ],
+      "provenance": "SOURCE REGISTER Unit 1; SB Vocabulary extra"
+    }
+  ]
+}
