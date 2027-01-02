@@ -43,3 +43,22 @@ document.querySelectorAll('.deck .card').forEach(card=>{card.setAttribute('role'
 document.querySelectorAll('[data-local-audio]').forEach(input=>input.addEventListener('change',()=>{const file=input.files?.[0];if(!file)return;const p=input.parentElement.querySelector('audio');p.src=URL.createObjectURL(file);p.hidden=false;p.load()}));
 document.querySelectorAll('[data-local-video]').forEach(input=>input.addEventListener('change',()=>{const file=input.files?.[0];if(!file)return;const p=input.parentElement.querySelector('video');p.src=URL.createObjectURL(file);p.hidden=false;p.load()}));
 document.getElementById('gsCheck')?.addEventListener('click',()=>{const keys=['community','environment','respect'],fields=[...document.querySelectorAll('[data-gs]')];let n=0;fields.forEach((f,i)=>{const ok=f.value===keys[i];f.style.borderColor=ok?'#2e7d5b':'#b3402e';if(ok)n++});const o=document.getElementById('gsFeedback');o.textContent=n+' / 3 correct';o.className='feedback '+(n===3?'ok':'bad')});
+
+/* Local licensed video selection for both Insight videos. */
+function bindVideoPicker(pickerId, playerId){
+  const picker=document.getElementById(pickerId);
+  const player=document.getElementById(playerId);
+  if(!picker||!player)return;
+  let previousUrl=null;
+  picker.addEventListener('change',()=>{
+    const file=picker.files&&picker.files[0];
+    if(!file)return;
+    if(previousUrl)URL.revokeObjectURL(previousUrl);
+    previousUrl=URL.createObjectURL(file);
+    player.src=previousUrl;
+    player.load();
+    player.play().catch(()=>{});
+  });
+}
+bindVideoPicker('docPicker','docPlayer');
+bindVideoPicker('gsPicker','gsPlayer');
