@@ -1,44 +1,32 @@
-# Insight Pre-Intermediate · Unit 1 media (local assets)
+# Insight Pre-Intermediate · Unit 1 media
 
-This folder is intentionally kept free of copyrighted audio and video files. The HTML mission references the original recordings so a locally installed desktop/course copy can play them from the licensed source folder.
+Place authorised/local media files in this folder on the teaching computer. The public GitHub repository intentionally does not contain the publisher's copyrighted MP3 or MP4 files.
 
-## Audio setup
+## Audio tracks used by the adapted course
 
-1. On the authorized teaching computer, extract:
-   `D:\Учебные материалы\Insight\insight 2022\Pre_Int\Welcome to my world\Insight2e_Preint_All_SB_Unit_1_Audio.zip`
-2. Copy the extracted MP3 files into this folder (keep the original filenames).
-3. For Workbook audio, extract:
-   `D:\Учебные материалы\Insight\insight 2022\Pre_Int\Welcome to my world\Insight2e_Preint_All_WB_Unit_1_Audio.zip`
-   Copy its MP3 files into this folder too.
-4. Do not commit the MP3 files to the public repository. Keep them on the local teaching installation or in an authorized private asset store.
-
-## Verified Student's Book track mapping from the Teacher's Book
-
-| File | Teacher's Book use |
+| Local filename | Placement in Unit 1 |
 |---|---|
-| `Insight2e_Preint_SB_Track_1.1.mp3` | Lesson 1B, Exercises 7–9: volunteer projects in Costa Rica and Mexico; listening for project details; student podcast task |
-| `Insight2e_Preint_SB_Track_1.2.mp3` | Lesson 1C, Exercise 2: identify/check the meaning of “couch surfer” |
-| `Insight2e_Preint_SB_Track_1.3.mp3` | Lesson 1C, Exercise 3: radio interview listening comprehension |
-| `Insight2e_Preint_SB_Track_1.4.mp3` | Lesson 1C, Exercises 8–9: conversation with Ella and Max; complete functional phrases |
-| `Insight2e_Preint_SB_Track_1.5.mp3` | Lesson 1C, Exercises 10–11: dialogue completion and speaking model |
+| `audio-2.mp3` | Reading text |
+| `audio-3.mp3` | Grammar |
+| `audio-4.mp3` | From the radio programme “Backstage Talk” |
+| `audio-5.mp3` | “The Theatre Bus” reading text |
 
-Student's Book reading recordings:
-- `Insight2e_Preint_SB_Reading_Text_1A.mp3`
-- `Insight2e_Preint_SB_Reading_Text_1D.mp3`
+The four audio players also provide a file picker, so a teacher can select the corresponding local recording if the relative media file is not present.
 
-Workbook recordings:
-- `Insight2e_Preint_WB_Reading_Text_Unit_1.mp3`
-- `Insight2e_Preint_WB_Track_1.01.mp3`
+## Insight video files
 
-## Video setup
+Copy these files from the authorised Insight teaching materials folder to this directory on the local teaching computer:
 
-Copy these extracted Unit 1 video files into this folder on the local teaching computer:
+- `Insight2e_Preint_Documentary_Video_U1.mp4` — Unit 1 documentary video (“Welcome refugees”).
+- `Insight2e_Preint_Global_Skills1_Video.mp4` — Global Skills video (“Being a global citizen”).
 
-- `Insight2e_Preint_Documentary_Video_U1.mp4` — Unit 1 documentary video.
-- `Insight2e_Preint_Global_Skills1_Video.mp4` — Global Skills 1 video.
+The Video screen contains a local file picker for each video as a fallback.
 
-The Teacher's Book identifies the Unit 1 online video as “Welcome refugees” and the Global Skills video as “Being a global citizen”. Keep the original filenames so local references can resolve.
+## Original publisher audio archives
 
-## Important deployment limitation
+For the wider Unit 1 audio set, use the authorised archives in the original course folder:
 
-A GitHub Pages website cannot read files from a teacher's local Windows drive. These media controls work only in a local course package where the files are placed in this directory, or when an authorized private asset host is configured. Do not publish licensed Oxford media in this public repository.
+- `Insight2e_Preint_All_SB_Unit_1_Audio.zip`
+- `Insight2e_Preint_All_WB_Unit_1_Audio.zip`
+
+Do not commit publisher media to this public repository. GitHub Pages cannot read files from a teacher's Windows drive; a hosted deployment needs a properly licensed private asset location.
